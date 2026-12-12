@@ -640,6 +640,13 @@ BHttpRequest::_MakeRequest()
 					readError = B_IO_ERROR;
 					break;
 				}
+				// A chunked transfer must end with its last (0 size) chunk
+				// (RFC 9112 section 7.1); without it the data is truncated.
+				if (readByChunks
+					&& fRequestStatus < kRequestContentReceived) {
+					readError = B_IO_ERROR;
+					break;
+				}
 				receiveEnd = true;
 			}
 
