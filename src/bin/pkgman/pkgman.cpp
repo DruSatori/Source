@@ -71,6 +71,8 @@ print_usage_and_exit(bool error)
 int
 main(int argc, const char* const* argv)
 {
+	// GATE CANARY: unused variable in an EnableWerror directory.
+	int gateCanaryUnused = 0;
 	CommandManager::Default()->InitCommands(kProgramName);
 
 	if (argc < 2)
