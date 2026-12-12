@@ -1,0 +1,105 @@
+# Builds the clang toolchain images that pr-gate-clang.yml pulls: the GCC
+# cross-compiler image from toolchain.yml plus clang 19 (.github/clang/Dockerfile).
+# A thin layer, so minutes, not hours.
+#
+# Tag: ghcr.io/<owner>/cross-compiler:<arch>-clang19-<BUILDTOOLS_REV>, pushed
+# under this repository's owner. The base image is read from TOOLCHAIN_OWNER if
+# that repository variable is set (a fork without GCC images of its own points
+# it at renkuos), else from this repository's owner.
+#
+# Runs after toolchain.yml only by convention: when the pin moves, the GCC image
+# for the new revision must exist before this can build. A push to main that
+# touches the pin starts both, so re-run this one if it lost the race.
+name: toolchain-clang
+
+on:
+  workflow_dispatch:
+    inputs:
+      push:
+        description: 'Push to GHCR (uncheck to build only)'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/clang/**'
+      - '.github/toolchain.pin'
+      - '.github/workflows/toolchain-clang.yml'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: toolchain-clang-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.arch }}-clang19
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # No x86_gcc2h: its primary compiler is gcc 2.95, which clang cannot replace.
+        arch: [x86_64, arm64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve revision and image names
+        id: cfg
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC1091
+          . .github/toolchain.pin
+          REV="${BUILDTOOLS_REV:-master}"
+          # GHCR requires a lowercase path.
+          OWNER="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          BASE_OWNER="$(echo "${{ vars.TOOLCHAIN_OWNER || github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          {
+            echo "rev=${REV}"
+            echo "base_owner=${BASE_OWNER}"
+            echo "image=ghcr.io/${OWNER}/cross-compiler:${{ matrix.arch }}-clang19-${REV}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Building ghcr.io/${OWNER}/cross-compiler:${{ matrix.arch }}-clang19-${REV}"
+          echo "  from ghcr.io/${BASE_OWNER}/cross-compiler:${{ matrix.arch }}-${REV}"
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Skipped on a build-only run so the job needs no registry credentials.
+      - uses: docker/login-action@v3
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .github/clang
+          file: .github/clang/Dockerfile
+          push: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
+          provenance: false
+          build-args: |
+            OWNER=${{ steps.cfg.outputs.base_owner }}
+            ARCH=${{ matrix.arch }}
+            BUILDTOOLS_REV=${{ steps.cfg.outputs.rev }}
+          tags: ${{ steps.cfg.outputs.image }}
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Clang toolchain image — ${{ matrix.arch }}"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Image | \`${{ steps.cfg.outputs.image }}\` |"
+            echo "| Base | \`ghcr.io/${{ steps.cfg.outputs.base_owner }}/cross-compiler:${{ matrix.arch }}-${{ steps.cfg.outputs.rev }}\` |"
+            echo "| Digest | \`${{ steps.build.outputs.digest || 'n/a' }}\` |"
+            echo "| Pushed | ${{ github.event_name != 'workflow_dispatch' || inputs.push }} |"
+          } >> "$GITHUB_STEP_SUMMARY"

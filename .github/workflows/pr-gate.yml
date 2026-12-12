@@ -96,7 +96,9 @@ jobs:
             . .github/toolchain.pin
           fi
           REV="${BUILDTOOLS_REV:-master}"
-          OWNER="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          # A fork has no images of its own: set the TOOLCHAIN_OWNER repository
+          # variable (e.g. renkuos) to pull that owner's public ones instead.
+          OWNER="$(echo "${{ vars.TOOLCHAIN_OWNER || github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
           echo "image=ghcr.io/${OWNER}/cross-compiler:${{ matrix.arch }}-${REV}" >> "$GITHUB_OUTPUT"
 
 
