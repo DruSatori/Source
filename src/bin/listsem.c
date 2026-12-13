@@ -36,6 +36,18 @@
 #include <string.h>
 #include <OS.h>
 
+/* GATE CANARY: gate_canary_helper() is called before any declaration of it
+   (implicit declaration: clang error, GCC 13 warning). */
+int gate_canary_caller(void)
+{
+	return gate_canary_helper();
+}
+
+int gate_canary_helper(void)
+{
+	return 0;
+}
+
 
 static void print_sem_info(sem_info *info)
 {
