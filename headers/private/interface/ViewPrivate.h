@@ -119,6 +119,7 @@ class ViewState {
 
 		void UpdateServerFontState(BPrivate::PortLink &link);
 		void UpdateServerState(BPrivate::PortLink &link);
+		void RestoreServerStates(BPrivate::PortLink &link);
 
 		void UpdateFrom(BPrivate::PortLink &link);
 
