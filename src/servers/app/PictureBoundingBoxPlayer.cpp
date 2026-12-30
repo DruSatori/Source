@@ -953,6 +953,13 @@ BoundingBoxCallbacks::RotateBy(double angleRadians)
 void
 BoundingBoxCallbacks::BlendLayer(Layer* layer)
 {
+	// see CanvasCallbacks::BlendLayer()
+	if (fPictures == NULL)
+		return;
+	layer = dynamic_cast<Layer*>(fPictures->ItemAt(fPictures->IndexOf(layer)));
+	if (layer == NULL)
+		return;
+
 	TRACE_BB("%p nested layer\n", fState);
 
 	// What the nested layer changes stays in effect after it.
