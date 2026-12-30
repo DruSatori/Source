@@ -257,6 +257,7 @@ SubInclude HAIKU_TOP src tests servers app bitmap_drawing ;
 SubInclude HAIKU_TOP src tests servers app clip_picture_bounds ;
 SubInclude HAIKU_TOP src tests servers app code_to_name ;
 SubInclude HAIKU_TOP src tests servers app clip_scrolled ;
+SubInclude HAIKU_TOP src tests servers app clip_shape_arcs ;
 SubInclude HAIKU_TOP src tests servers app clip_to_picture ;
 SubInclude HAIKU_TOP src tests servers app constant_alpha ;
 SubInclude HAIKU_TOP src tests servers app clipped_color_glyphs ;
