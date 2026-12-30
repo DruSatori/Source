@@ -93,3 +93,4 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 69 tests o
 - [#2546](https://github.com/RenkuOS/Source/pull/2546) libbe: restore custom cursors after app_server was restarted (on top of 2449 and 2533)
 - [#2547](https://github.com/RenkuOS/Source/pull/2547) libbe: free shared memory after app_server was restarted (on top of 2449 and 2533)
 - [#2552](https://github.com/RenkuOS/Source/pull/2552) app_server: scale composited bitmaps faster (on top of 2461)
+- Branch `perf/app_server-scaled-bitmaps-views` (PR follows): app_server: scale bitmaps fast in moved and scaled views (on top of 2552)
