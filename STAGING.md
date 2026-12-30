@@ -1,0 +1,87 @@
+# Staging branch for app_server fixes
+
+**This is a test branch, not a release.** It is current RenkuOS/Source main plus all finished app_server fixes that are waiting for review, so that they can be used and tested together. Nothing is reviewed here: that happens in the pull requests to RenkuOS/Source, a few at a time.
+
+- Every fix has its own branch and pull request. This branch only merges them, one merge commit each.
+- Don't base pull requests on this branch, and don't fix anything here directly. The only commit of its own is "staging: adjust fixes that meet here", for places where two fixes touch each other.
+- A new fix is merged here once its own test passes. When main moves on, main is merged here too, everything is built for x86_64 and arm64, and all tests run again.
+- app_server, libbe.so and libgame.so belong together. Take all three from the same build.
+- A fix that main has taken goes off the list below.
+
+Based on main fd9e626584 (2026-12-30).
+
+Tested with app_server, libbe.so and libgame.so from this branch: all 67 tests of the fixes and a run with real programs pass on an N100 (x86_64) and in an arm64 virtual machine. For these builds only, `AS_SET_UI_SCALE` had another code, to fit the older systems on those machines. Not tested: a Raspberry Pi, a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
+
+## In review now
+
+- [#2429](https://github.com/RenkuOS/Source/pull/2429) app_server: count each mask in the clip mask cache once
+- [#2430](https://github.com/RenkuOS/Source/pull/2430) app_server: fix deadlocks between window and app list lock
+- [#2449](https://github.com/RenkuOS/Source/pull/2449) libbe: don't hang when app_server is restarted
+- [#2451](https://github.com/RenkuOS/Source/pull/2451) app_server: don't crash when a window can't be created
+- [#2465](https://github.com/RenkuOS/Source/pull/2465) app_server: fix clipping in scrolled views
+- [#2467](https://github.com/RenkuOS/Source/pull/2467) app_server: keep clip pictures within their mask bitmap
+- [#2492](https://github.com/RenkuOS/Source/pull/2492) app_server: keep the clip masks that are in use in the cache
+- [#2502](https://github.com/RenkuOS/Source/pull/2502) app_server: don't hang on invalid or huge numbers
+- [#2503](https://github.com/RenkuOS/Source/pull/2503) kernel, drivers: don't draw the console to a deleted frame buffer
+
+## Waiting (drafts)
+
+- [#2428](https://github.com/RenkuOS/Source/pull/2428) app: give back reserved address space with the area
+- [#2431](https://github.com/RenkuOS/Source/pull/2431) app_server: fix endless loop when a font file is renamed
+- [#2432](https://github.com/RenkuOS/Source/pull/2432) app: let link messages be larger than 64 KiB
+- [#2433](https://github.com/RenkuOS/Source/pull/2433) app_server: fix leaked pictures and lost nested ones
+- [#2445](https://github.com/RenkuOS/Source/pull/2445) app_server: answer GetMouse() without locking all windows
+- [#2446](https://github.com/RenkuOS/Source/pull/2446) app_server: check the size and the locations of text
+- [#2447](https://github.com/RenkuOS/Source/pull/2447) app_server: end layers in hidden views
+- [#2448](https://github.com/RenkuOS/Source/pull/2448) app_server: check sizes before allocating for drawing
+- [#2452](https://github.com/RenkuOS/Source/pull/2452) app_server: take the screen back from dead applications
+- [#2453](https://github.com/RenkuOS/Source/pull/2453) app_server: draw at the right place in layers
+- [#2454](https://github.com/RenkuOS/Source/pull/2454) app_server: send delayed messages in time
+- [#2455](https://github.com/RenkuOS/Source/pull/2455) app_server: send lost update requests again
+- [#2456](https://github.com/RenkuOS/Source/pull/2456) app_server: keep input events for busy windows
+- [#2457](https://github.com/RenkuOS/Source/pull/2457) app_server: keep recently used fonts in the glyph cache
+- [#2459](https://github.com/RenkuOS/Source/pull/2459) app_server: check cursors and drag bitmaps
+- [#2460](https://github.com/RenkuOS/Source/pull/2460) app_server: handle views with many pushed states
+- [#2461](https://github.com/RenkuOS/Source/pull/2461) app_server: keep scaled bitmap parts free of their neighbors
+- [#2462](https://github.com/RenkuOS/Source/pull/2462) app_server: refuse malformed requests
+- [#2463](https://github.com/RenkuOS/Source/pull/2463) app_server: don't block font requests for new fonts
+- [#2464](https://github.com/RenkuOS/Source/pull/2464) interface: ask app_server less often
+- [#2468](https://github.com/RenkuOS/Source/pull/2468) libbe: keep the low UI color when a view is attached
+- [#2469](https://github.com/RenkuOS/Source/pull/2469) app_server: don't draw gradients with colors from the stack
+- [#2470](https://github.com/RenkuOS/Source/pull/2470) app_server: always set the functions of a drawing mode
+- [#2471](https://github.com/RenkuOS/Source/pull/2471) app_server: draw rotated text at the given locations
+- [#2472](https://github.com/RenkuOS/Source/pull/2472) app_server: kern the right pairs of glyphs
+- [#2473](https://github.com/RenkuOS/Source/pull/2473) app_server: put gradients of lines and picture shapes in place
+- [#2474](https://github.com/RenkuOS/Source/pull/2474) app_server: copy the rects of a region in the order they have
+- [#2475](https://github.com/RenkuOS/Source/pull/2475) app_server: record string locations and clipping regions right
+- [#2476](https://github.com/RenkuOS/Source/pull/2476) libbe: don't wait for the pen location and transform
+- [#2477](https://github.com/RenkuOS/Source/pull/2477) app_server: use cached glyphs for text under a clip mask
+- [#2478](https://github.com/RenkuOS/Source/pull/2478) app_server: keep the drawing state of a view over a layer
+- [#2480](https://github.com/RenkuOS/Source/pull/2480) BDirectWindow: release the buffer of a closed window
+- [#2481](https://github.com/RenkuOS/Source/pull/2481) libbe: don't wait for app_server to set a view's cursor
+- [#2482](https://github.com/RenkuOS/Source/pull/2482) app_server: don't redraw while all windows are locked
+- [#2483](https://github.com/RenkuOS/Source/pull/2483) app_server: scale round rects, gradients and spacing with the view
+- [#2484](https://github.com/RenkuOS/Source/pull/2484) app_server: determine the bounds of layers and clip pictures correctly
+- [#2487](https://github.com/RenkuOS/Source/pull/2487) app_server: restore the drawing state after playing a picture
+- [#2488](https://github.com/RenkuOS/Source/pull/2488) Interface Kit: record the right pattern and font size in pictures
+- [#2489](https://github.com/RenkuOS/Source/pull/2489) app_server: don't composite direct windows that can't be seen
+- [#2490](https://github.com/RenkuOS/Source/pull/2490) app_server: clip color glyphs to the alpha mask
+- [#2491](https://github.com/RenkuOS/Source/pull/2491) app_server: don't composite while the display is off
+- [#2493](https://github.com/RenkuOS/Source/pull/2493) app_server: clip to shapes with arcs correctly
+- [#2495](https://github.com/RenkuOS/Source/pull/2495) app_server: tell screen observers about flipped frames
+- [#2496](https://github.com/RenkuOS/Source/pull/2496) app_server: clip where the same shape would be drawn
+- [#2497](https://github.com/RenkuOS/Source/pull/2497) app_server: check the layers in picture data
+- [#2498](https://github.com/RenkuOS/Source/pull/2498) app_server: find loaded fonts in pictures and layers
+- [#2499](https://github.com/RenkuOS/Source/pull/2499) app_server: limit the number of nested clip masks
+- [#2500](https://github.com/RenkuOS/Source/pull/2500) app_server: draw layers with the state they began with
+- [#2501](https://github.com/RenkuOS/Source/pull/2501) app_server: forget windows that close during a drag
+- [#2504](https://github.com/RenkuOS/Source/pull/2504) app_server: let programs load fonts with the same name
+- [#2505](https://github.com/RenkuOS/Source/pull/2505) app_server: follow the fill rule when clipping to a shape
+- [#2506](https://github.com/RenkuOS/Source/pull/2506) app_server: draw tiled view bitmaps up to the last pixel
+- [#2507](https://github.com/RenkuOS/Source/pull/2507) app_server: use soft clips for bitmaps in B_OP_COPY
+- [#2509](https://github.com/RenkuOS/Source/pull/2509) app_server: send the right deltas to a remote desktop
+- [#2510](https://github.com/RenkuOS/Source/pull/2510) app_server: let a new client take over a remote desktop
+- [#2511](https://github.com/RenkuOS/Source/pull/2511) app_server: keep remote screen sizes from the local mouse
+- [#2512](https://github.com/RenkuOS/Source/pull/2512) app_server: send new remote clients the drawing state
+- [#2514](https://github.com/RenkuOS/Source/pull/2514) app_server: tell remote clients when the clipping shrinks
+- [#2519](https://github.com/RenkuOS/Source/pull/2519) RemoteDesktop: draw gradients and send double clicks
