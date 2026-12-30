@@ -720,6 +720,9 @@ DrawState::ClipToShape(shape_data* shape, bool inverse)
 		}
 	}
 
+	if (fAlphaMask.IsSet() && fAlphaMask->HasShape(*shape, inverse))
+		return;
+
 	BReference<AlphaMask> const mask(ShapeAlphaMask::Create(GetAlphaMask(), *shape,
 		BPoint(0, 0), inverse), true);
 

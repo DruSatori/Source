@@ -30,6 +30,11 @@
 
 static int64 sLastContentNumber = 0;
 
+// Every clip that is set without PushState()/PopState() adds a mask to those
+// before, so a client decides how many there are. This limits both the memory
+// they need and the depth of the recursions over them.
+static const int32 kMaxChainLength = 32;
+
 
 static int64
 next_content_number()
@@ -145,7 +150,9 @@ AlphaMask::SetCanvasGeometry(IntPoint origin, IntRect bounds)
 	// it was drawn. The bounds move when the view is scrolled.
 	const bool needsRedraw = fClippedToCanvas
 		&& !fCanvasBounds.Contains(bounds);
-	if (origin == fCanvasOrigin && !needsRedraw && !_PreviousMaskChanged())
+	const bool dropPreviousMask = _IsChainFull();
+	if (origin == fCanvasOrigin && !needsRedraw && !_PreviousMaskChanged()
+		&& !dropPreviousMask)
 		return fCanvasOrigin;
 
 	IntPoint oldOrigin = fCanvasOrigin;
@@ -155,10 +162,13 @@ AlphaMask::SetCanvasGeometry(IntPoint origin, IntRect bounds)
 		fPreviousMask->SetCanvasGeometry(origin, bounds);
 
 	// The previous mask is part of this one, so it has to follow that, too.
-	if (needsRedraw || _PreviousMaskChanged()) {
+	if (needsRedraw || dropPreviousMask || _PreviousMaskChanged()) {
 		fCanvasBounds = bounds;
 		_Generate();
 	}
+
+	if (dropPreviousMask)
+		_DropPreviousMask();
 
 	_AttachMaskToBuffer();
 
@@ -170,6 +180,21 @@ size_t
 AlphaMask::BitmapSize() const
 {
 	return fBits.IsSet() ? fBits->BitsLength() : 0;
+}
+
+
+/*!	Returns whether this mask already clips to \a shape, itself or through one
+	of its previous masks. Doing so again would not change the intersection.
+*/
+bool
+AlphaMask::HasShape(const shape_data& shape, bool inverse) const
+{
+	for (const AlphaMask* mask = this; mask != NULL;
+		mask = mask->fPreviousMask.Get()) {
+		if (mask->fInverse == inverse && mask->_IsShape(shape))
+			return true;
+	}
+	return false;
 }
 
 
@@ -297,7 +322,9 @@ AlphaMask::_Generate()
 	fBuffer.attach(fBits->Bits(), width, height, width);
 	_AttachMaskToBuffer();
 
-	_AddToCache();
+	// Without its previous masks, it only suits the canvas it was made for.
+	if (!_IsChainFull())
+		_AddToCache();
 }
 
 
@@ -345,6 +372,44 @@ AlphaMask::_SetOutsideOpacity()
 		fOutsideOpacity = fOutsideOpacity * fPreviousMask->OutsideOpacity()
 			/ 255;
 	}
+}
+
+
+bool
+AlphaMask::_IsChainFull() const
+{
+	int32 length = 1;
+	for (const AlphaMask* mask = fPreviousMask.Get(); mask != NULL;
+		mask = mask->fPreviousMask.Get()) {
+		length++;
+	}
+	return length >= kMaxChainLength;
+}
+
+
+/*!	Starts a new chain with this mask, whose bitmap contains the previous ones.
+	It cannot be made again without them. If it is cut to the canvas, what is
+	outside of that stays clipped when it becomes visible later (the view is
+	scrolled or enlarged), until the client removes the clip: showing too little
+	is better than drawing outside of the clip.
+*/
+void
+AlphaMask::_DropPreviousMask()
+{
+	if (fClippedToCanvas) {
+		fOutsideOpacity = 0;
+		fClippedToCanvas = false;
+	}
+
+	atomic_add(&fPreviousMask->fNextMaskCount, -1);
+	fPreviousMask.Unset();
+}
+
+
+bool
+AlphaMask::_IsShape(const shape_data& shape) const
+{
+	return false;
 }
 
 
@@ -431,6 +496,14 @@ VectorAlphaMask<VectorMaskType>::_RenderSource(const IntRect& canvasBounds)
 		visibleBounds.OffsetBy(-offset.x, -offset.y);
 		fBounds = fBounds & visibleBounds;
 		fClippedToCanvas = true;
+	}
+
+	if (fClippedToCanvas && OutsideOpacity() != 0 && _IsChainFull()) {
+		// Everything outside of the bitmap is going to be clipped, see
+		// _DropPreviousMask(), so it has to cover the canvas.
+		const IntPoint offset = _Offset();
+		fBounds = canvasBounds;
+		fBounds.OffsetBy(-offset.x, -offset.y);
 	}
 	if (!fBounds.IsValid())
 		return NULL;
@@ -643,4 +716,13 @@ void
 ShapeAlphaMask::_AddToCache()
 {
 	AlphaMaskCache::Default()->Put(this);
+}
+
+
+bool
+ShapeAlphaMask::_IsShape(const shape_data& shape) const
+{
+	return fShape->opCount == shape.opCount && fShape->ptCount == shape.ptCount
+		&& memcmp(fShape->opList, shape.opList, shape.opSize) == 0
+		&& memcmp(fShape->ptList, shape.ptList, shape.ptSize) == 0;
 }
