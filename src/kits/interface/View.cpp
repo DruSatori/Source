@@ -1323,13 +1323,21 @@ BView::SetViewCursor(const BCursor* cursor, bool sync)
 		fState->valid_flags |= B_VIEW_SERVER_CREATED_BIT;
 	}
 
+	BPrivate::AppServerLink link;
+		// also keeps the token of the cursor from changing
+
+	// Keep it for when app_server is restarted
+	if (fCursor != NULL)
+		*fCursor = *cursor;
+	else
+		fCursor = new(std::nothrow) BCursor(*cursor);
+
 	ViewSetViewCursorInfo info;
-	info.cursorToken = cursor->fServerToken;
+	info.cursorToken = cursor->_ServerToken();
 	info.viewToken = _get_object_token_(this);
 	info.sync = false;
 		// app_server would send a reply
 
-	BPrivate::AppServerLink link;
 	link.StartMessage(AS_SET_VIEW_CURSOR);
 	link.Attach<ViewSetViewCursorInfo>(info);
 
@@ -6461,6 +6469,7 @@ BView::_InitData(BRect frame, const char* name, uint32 resizingMode,
 	fLayoutData = new LayoutData;
 
 	fToolTip = NULL;
+	fCursor = NULL;
 
 	if ((flags & B_SUPPORTS_LAYOUT) != 0) {
 		SetViewUIColor(B_PANEL_BACKGROUND_COLOR);
@@ -6511,6 +6520,12 @@ BView::_SetOwner(BWindow* newOwner)
 	}
 
 	fOwner = newOwner;
+
+	if (newOwner == NULL) {
+		// app_server forgets it, too
+		delete fCursor;
+		fCursor = NULL;
+	}
 
 	for (BView* child = fFirstChild; child != NULL; child = child->fNextSibling)
 		child->_SetOwner(newOwner);
@@ -6696,6 +6711,11 @@ BView::_CreateSelf()
 	} else
 		fState->UpdateServerState(*fOwner->fLink);
 	fState->valid_flags &= ~B_VIEW_SERVER_CREATED_BIT;
+
+	if (fCursor != NULL) {
+		// app_server was restarted
+		SetViewCursor(fCursor, true);
+	}
 
 	// we create all its children, too
 
