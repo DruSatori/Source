@@ -785,15 +785,19 @@ BWindow::MessageReceived(BMessage* message)
 		if (message->what == B_KEY_DOWN)
 			_KeyboardNavigation();
 
-		if (message->what == kMsgAppServerStarted) {
-			fLink->SetSenderPort(
-				BApplication::Private::ServerLink()->SenderPort());
-
+		// If app_server restarted twice, we may be connected already.
+		team_info serverInfo;
+		if (message->what == kMsgAppServerStarted
+			&& (fLink->SenderPort() < 0
+				|| get_team_info(fLink->TargetTeam(), &serverInfo) != B_OK)) {
 			BPrivate::AppServerLink lockLink;
 				// we're talking to the server application using our own
 				// communication channel (fLink) - we better make sure no one
 				// interferes by locking that channel (which AppServerLink does
 				// implicitly)
+
+			fLink->SetSenderPort(lockLink.SenderPort());
+			fLink->SetTargetTeam(lockLink.TargetTeam());
 
 			fLink->StartMessage(AS_CREATE_WINDOW);
 
@@ -2911,8 +2915,7 @@ BWindow::_InitData(BRect frame, const char* title, window_look look,
 	STRACE(("BWindow::InitData(): contacting app_server...\n"));
 
 	// let app_server know that a window has been created.
-	fLink = new(std::nothrow) BPrivate::PortLink(
-		BApplication::Private::ServerLink()->SenderPort(), receivePort);
+	fLink = new(std::nothrow) BPrivate::PortLink(-1, receivePort);
 	if (fLink == NULL) {
 		// Zombie!
 		return;
@@ -2924,6 +2927,9 @@ BWindow::_InitData(BRect frame, const char* title, window_look look,
 			// communication channel (fLink) - we better make sure no one
 			// interferes by locking that channel (which AppServerLink does
 			// implicetly)
+
+		fLink->SetSenderPort(lockLink.SenderPort());
+		fLink->SetTargetTeam(lockLink.TargetTeam());
 
 		if (bitmapToken < 0) {
 			fLink->StartMessage(AS_CREATE_WINDOW);
