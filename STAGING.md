@@ -14,6 +14,7 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 67 tests o
 
 ## In review now
 
+- [#2428](https://github.com/RenkuOS/Source/pull/2428) app: give back reserved address space with the area
 - [#2429](https://github.com/RenkuOS/Source/pull/2429) app_server: count each mask in the clip mask cache once
 - [#2430](https://github.com/RenkuOS/Source/pull/2430) app_server: fix deadlocks between window and app list lock
 - [#2449](https://github.com/RenkuOS/Source/pull/2449) libbe: don't hang when app_server is restarted
@@ -26,7 +27,6 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 67 tests o
 
 ## Waiting (drafts)
 
-- [#2428](https://github.com/RenkuOS/Source/pull/2428) app: give back reserved address space with the area
 - [#2431](https://github.com/RenkuOS/Source/pull/2431) app_server: fix endless loop when a font file is renamed
 - [#2432](https://github.com/RenkuOS/Source/pull/2432) app: let link messages be larger than 64 KiB
 - [#2433](https://github.com/RenkuOS/Source/pull/2433) app_server: fix leaked pictures and lost nested ones
