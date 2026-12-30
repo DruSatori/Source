@@ -47,12 +47,13 @@ FontCache::Default()
 
 // FontCacheEntryFor
 FontCacheEntry*
-FontCache::FontCacheEntryFor(const ServerFont& font, bool forceVector)
+FontCache::FontCacheEntryFor(const ServerFont& font, bool forceVector,
+	bool forceGray)
 {
 	static const size_t signatureSize = 512;
 	char signature[signatureSize];
 	FontCacheEntry::GenerateSignature(signature, signatureSize, font,
-		forceVector);
+		forceVector, forceGray);
 
 	AutoReadLocker readLocker(this);
 
@@ -71,7 +72,7 @@ FontCache::FontCacheEntryFor(const ServerFont& font, bool forceVector)
 	// its style, so RemoveEntriesFor() can't have been called for it before we
 	// insert the entry.
 	entry.SetTo(new (nothrow) FontCacheEntry(), true);
-	if (!entry || !entry->Init(font, forceVector)) {
+	if (!entry || !entry->Init(font, forceVector, forceGray)) {
 		fprintf(stderr, "FontCache::FontCacheEntryFor() - "
 			"out of memory or no font file\n");
 		return NULL;

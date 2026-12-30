@@ -200,7 +200,7 @@ public:
 	static	bool				IsWhiteSpace(uint32 glyphCode);
 
 	static	FontCacheEntry*		FontCacheEntryFor(const ServerFont& font,
-									bool forceVector);
+									bool forceVector, bool forceGray = false);
 
 			template<class GlyphConsumer>
 	static	bool				LayoutGlyphs(GlyphConsumer& consumer,
@@ -210,11 +210,14 @@ public:
 									const escapement_delta* delta = NULL,
 									uint8 spacing = B_BITMAP_SPACING,
 									const BPoint* offsets = NULL,
-									FontCacheReference* cacheReference = NULL);
+									FontCacheReference* cacheReference = NULL,
+									bool forceGray = false);
+										// no glyphs with subpixel anti-aliasing
 
 	static	void				PopulateFallbacks(
 									BObjectList<FontCacheReference, true>& fallbacks,
-									const ServerFont& font, bool forceVector);
+									const ServerFont& font, bool forceVector,
+									bool forceGray = false);
 
 	static FontCacheReference*	GetFallbackReference(
 									BObjectList<FontCacheReference, true>& fallbacks,
@@ -225,7 +228,7 @@ private:
 									FontCacheReference& cacheReference,
 									BObjectList<FontCacheReference, true>& fallbacks,
 									const ServerFont& font, bool needsVector,
-									uint32 glyphCode);
+									bool forceGray, uint32 glyphCode);
 
 								GlyphLayoutEngine();
 	virtual						~GlyphLayoutEngine();
@@ -253,10 +256,12 @@ GlyphLayoutEngine::IsWhiteSpace(uint32 charCode)
 
 
 inline FontCacheEntry*
-GlyphLayoutEngine::FontCacheEntryFor(const ServerFont& font, bool forceVector)
+GlyphLayoutEngine::FontCacheEntryFor(const ServerFont& font, bool forceVector,
+	bool forceGray)
 {
 	FontCache* cache = FontCache::Default();
-	FontCacheEntry* entry = cache->FontCacheEntryFor(font, forceVector);
+	FontCacheEntry* entry = cache->FontCacheEntryFor(font, forceVector,
+		forceGray);
 	return entry;
 }
 
@@ -267,7 +272,7 @@ GlyphLayoutEngine::LayoutGlyphs(GlyphConsumer& consumer,
 	const ServerFont& font,
 	const char* utf8String, int32 length, int32 maxChars,
 	const escapement_delta* delta, uint8 spacing,
-	const BPoint* offsets, FontCacheReference* _cacheReference)
+	const BPoint* offsets, FontCacheReference* _cacheReference, bool forceGray)
 {
 	// TODO: implement spacing modes
 	FontCacheEntry* entry = NULL;
@@ -289,7 +294,7 @@ GlyphLayoutEngine::LayoutGlyphs(GlyphConsumer& consumer,
 		pCacheReference = &cacheReference;
 
 	if (entry == NULL) {
-		entry = FontCacheEntryFor(font, consumer.NeedsVector());
+		entry = FontCacheEntryFor(font, consumer.NeedsVector(), forceGray);
 
 		if (entry == NULL)
 			return false;
@@ -333,7 +338,7 @@ GlyphLayoutEngine::LayoutGlyphs(GlyphConsumer& consumer,
 		const GlyphCache* glyph = entry->CachedGlyph(charCode);
 		if (glyph == NULL) {
 			glyph = _CreateGlyph(*pCacheReference, fallbacksList, font,
-				consumer.NeedsVector(), charCode);
+				consumer.NeedsVector(), forceGray, charCode);
 
 			// Something may have gone wrong while reacquiring the entry lock
 			if (pCacheReference->Entry() == NULL)
@@ -387,7 +392,7 @@ GlyphLayoutEngine::LayoutGlyphs(GlyphConsumer& consumer,
 inline const GlyphCache*
 GlyphLayoutEngine::_CreateGlyph(FontCacheReference& cacheReference,
 	BObjectList<FontCacheReference, true>& fallbacks,
-	const ServerFont& font, bool forceVector, uint32 charCode)
+	const ServerFont& font, bool forceVector, bool forceGray, uint32 charCode)
 {
 	FontCacheEntry* entry = cacheReference.Entry();
 
@@ -399,7 +404,7 @@ GlyphLayoutEngine::_CreateGlyph(FontCacheReference& cacheReference,
 	}
 
 	if (fallbacks.IsEmpty())
-		PopulateFallbacks(fallbacks, font, forceVector);
+		PopulateFallbacks(fallbacks, font, forceVector, forceGray);
 
 	FontCacheReference* fallbackReference = GetFallbackReference(fallbacks, charCode);
 	if (fallbackReference != NULL) {
@@ -419,7 +424,7 @@ GlyphLayoutEngine::_CreateGlyph(FontCacheReference& cacheReference,
 inline void
 GlyphLayoutEngine::PopulateFallbacks(
 	BObjectList<FontCacheReference, true>& fallbacksList,
-	const ServerFont& font, bool forceVector)
+	const ServerFont& font, bool forceVector, bool forceGray)
 {
 	ASSERT(fallbacksList.IsEmpty());
 
@@ -477,7 +482,8 @@ GlyphLayoutEngine::PopulateFallbacks(
 
 			ServerFont fallbackFont(*fallbackStyle, font.Size());
 
-			FontCacheEntry* entry = FontCacheEntryFor(fallbackFont, forceVector);
+			FontCacheEntry* entry = FontCacheEntryFor(fallbackFont, forceVector,
+				forceGray);
 			if (entry == NULL)
 				continue;
 
