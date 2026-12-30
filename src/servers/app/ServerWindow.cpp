@@ -2640,6 +2640,7 @@ ServerWindow::_DispatchViewDrawingMessage(int32 code,
 				fCurrentView->PenToScreenTransform();
 			transform.Apply(&info.startPoint);
 			transform.Apply(&info.endPoint);
+			transform.Apply(gradient);
 			drawingEngine->StrokeLine(info.startPoint, info.endPoint, *gradient);
 
 			// We update the pen here because many DrawingEngine calls which
