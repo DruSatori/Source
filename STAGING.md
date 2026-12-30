@@ -8,9 +8,9 @@
 - app_server, libbe.so and libgame.so belong together. Take all three from the same build.
 - A fix that main has taken goes off the list below.
 
-Based on main fd9e626584 (2026-12-30).
+Based on main 710fed6998 (2026-12-30).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all tests of the fixes (now with `server_restart_test`, which restarts app_server while programs draw) and a run with real programs pass on an N100 (x86_64) and in an arm64 virtual machine. For these builds only, `AS_SET_UI_SCALE` had another code, to fit the older systems on those machines. Not tested: a Raspberry Pi, a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
+Tested with app_server, libbe.so and libgame.so from this branch: all tests of the fixes (now with `server_restart_test`, which restarts app_server while programs draw) and a run with real programs pass on an N100 (x86_64), on a Raspberry Pi 4 and in an arm64 virtual machine. On the Raspberry Pi, `delayed_message_order_test` could not run once and `install_fonts_test` was too slow once; both passed when repeated three times. For these builds only, `AS_SET_UI_SCALE` had another code, to fit the older systems on those machines. Not tested: a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
 
 ## In review now
 
@@ -88,3 +88,4 @@ Tested with app_server, libbe.so and libgame.so from this branch: all tests of t
 - [#2533](https://github.com/RenkuOS/Source/pull/2533) libbe: reconnect bitmaps before windows draw again (on top of 2449)
 - [#2534](https://github.com/RenkuOS/Source/pull/2534) libbe: don't cache text widths app_server did not send (on top of 2449)
 - [#2537](https://github.com/RenkuOS/Source/pull/2537) libbe: reconnect bitmaps that accept views (on top of 2449 and 2533)
+- [#2539](https://github.com/RenkuOS/Source/pull/2539) app_server: don't composite what covered windows draw
