@@ -1513,7 +1513,11 @@ BApplication::_ReconnectToServer()
 
 		fServerLink->SetTargetTeam(-1);
 		if (_ConnectToServer() != B_OK) {
-			// The new app_server is gone already, the next one will tell us.
+			// The new app_server is gone already, or we ran out of memory. Drop
+			// what is connected, so that the next message makes us try again.
+			delete_port(fServerLink->SenderPort());
+			fServerLink->SetSenderPort(-1);
+			fServerLink->SetTargetTeam(-1);
 			fprintf(stderr, "%s: could not reconnect to the app_server\n",
 				Name());
 			return;
