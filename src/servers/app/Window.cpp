@@ -210,7 +210,7 @@ Window::~Window()
 	if (Compositor* compositor = fDesktop->GetCompositor())
 		compositor->ForgetWobble(this);
 
-	if (fBufferInterface.IsSet())
+	if (fBufferInterface.IsSet() && fDrawingEngine.IsSet())
 		fDrawingEngine->SetHWInterface(NULL);
 }
 
