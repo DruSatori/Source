@@ -4764,7 +4764,7 @@ void
 ServerWindow::UpdateCurrentDrawingRegion()
 {
 	_UpdateCurrentDrawingRegion();
-	fWindow->GetDrawingEngine()->ClippingRegionChanged();
+	fWindow->GetDrawingEngine()->ClippingRegionChanged(&fCurrentDrawingRegion);
 }
 
 
