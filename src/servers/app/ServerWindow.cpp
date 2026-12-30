@@ -3348,6 +3348,10 @@ ServerWindow::_DispatchViewDrawingMessage(int32 code,
 					fCurrentView->PopState();
 
 					fCurrentView->PopState();
+
+					// The Painter still has the state of the picture, and
+					// points to its clip mask, which might be deleted.
+					_UpdateDrawState(fCurrentView);
 				}
 			}
 			break;
@@ -3399,6 +3403,7 @@ ServerWindow::_DispatchPictureMessage(int32 code, BPrivate::LinkReceiver& link)
 			link.Read<float>(&y);
 
 			fCurrentView->SetDrawingOrigin(BPoint(x, y));
+			_UpdateDrawState(fCurrentView);
 			picture->WriteSetOrigin(BPoint(x, y));
 			break;
 		}
@@ -3421,6 +3426,7 @@ ServerWindow::_DispatchPictureMessage(int32 code, BPrivate::LinkReceiver& link)
 		case AS_VIEW_POP_STATE:
 		{
 			fCurrentView->PopState();
+			_UpdateDrawState(fCurrentView);
 			picture->WritePopState();
 			break;
 		}

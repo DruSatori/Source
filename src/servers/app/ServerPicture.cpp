@@ -782,6 +782,8 @@ CanvasCallbacks::SetOrigin(const BPoint& pt)
 	// (this also moves the clipping)
 	fCanvas->SetDrawingOrigin(pt);
 	fCanvas->UpdateCurrentDrawingRegion();
+	fCanvas->ResyncDrawState();
+		// transforms are relative to the origin
 }
 
 
@@ -1063,8 +1065,11 @@ CanvasCallbacks::ClipToShape(int32 opCount, const uint32 opList[],
 	shapeData.ptSize = ptCount * sizeof(BPoint);
 
 	fCanvas->ClipToShape(&shapeData, inverse);
-	fCanvas->CurrentState()->GetAlphaMask()->SetCanvasGeometry(BPoint(0, 0),
-		fCanvas->Bounds());
+
+	// An empty shape doesn't clip, so there might be no mask.
+	AlphaMask* const mask = fCanvas->GetAlphaMask();
+	if (mask != NULL)
+		mask->SetCanvasGeometry(BPoint(0, 0), fCanvas->Bounds());
 	fCanvas->ResyncDrawState();
 
 	free(shapeData.opList);

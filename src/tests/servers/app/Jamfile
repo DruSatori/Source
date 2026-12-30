@@ -311,6 +311,7 @@ SubInclude HAIKU_TOP src tests servers app painter ;
 SubInclude HAIKU_TOP src tests servers app picture_lifetime ;
 SubInclude HAIKU_TOP src tests servers app picture_recording ;
 SubInclude HAIKU_TOP src tests servers app pen_and_transform ;
+SubInclude HAIKU_TOP src tests servers app picture_state ;
 SubInclude HAIKU_TOP src tests servers app playground ;
 SubInclude HAIKU_TOP src tests servers app pulsed_drawing ;
 SubInclude HAIKU_TOP src tests servers app pushed_states ;
