@@ -2492,12 +2492,8 @@ fDesktop->LockSingleWindow();
 			if (layer == NULL)
 				break;
 
-			if (opacity != 255) {
-				fCurrentView->CurrentState()->SetDrawingMode(B_OP_ALPHA);
-				fCurrentView->CurrentState()->SetBlendingMode(B_PIXEL_ALPHA,
-					B_ALPHA_COMPOSITE);
-				fCurrentView->CurrentState()->SetDrawingModeLocked(true);
-			}
+			layer->SetBeginDrawingMode(
+				fCurrentView->CurrentState()->GetDrawingMode());
 
 			fCurrentView->SetPicture(layer);
 			break;
@@ -3353,7 +3349,6 @@ ServerWindow::_DispatchViewDrawingMessage(int32 code,
 			_UpdateDrawState(fCurrentView);
 
 			fCurrentView->SetPicture(NULL);
-			fCurrentView->CurrentState()->SetDrawingModeLocked(false);
 			break;
 		}
 
@@ -4273,12 +4268,8 @@ ServerWindow::_DispatchPictureMessage(int32 code, BPrivate::LinkReceiver& link)
 			if (nextLayer == NULL)
 				break;
 
-			if (opacity != 255) {
-				fCurrentView->CurrentState()->SetDrawingMode(B_OP_ALPHA);
-				fCurrentView->CurrentState()->SetBlendingMode(B_PIXEL_ALPHA,
-					B_ALPHA_COMPOSITE);
-				fCurrentView->CurrentState()->SetDrawingModeLocked(true);
-			}
+			nextLayer->SetBeginDrawingMode(
+				fCurrentView->CurrentState()->GetDrawingMode());
 
 			nextLayer->PushLayer(layer);
 			fCurrentView->SetPicture(nextLayer);
@@ -4290,6 +4281,9 @@ ServerWindow::_DispatchPictureMessage(int32 code, BPrivate::LinkReceiver& link)
 			Layer* layer = dynamic_cast<Layer*>(picture);
 			if (layer == NULL)
 				break;
+
+			layer->SetEndDrawingMode(
+				fCurrentView->CurrentState()->GetDrawingMode());
 
 			BReference<Layer> previousLayer(layer->PopLayer(), true);
 			if (previousLayer == NULL) {
