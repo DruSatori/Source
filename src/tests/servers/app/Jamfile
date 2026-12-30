@@ -331,6 +331,7 @@ SubInclude HAIKU_TOP src tests servers app regularapps ;
 SubInclude HAIKU_TOP src tests servers app reserved_ranges ;
 SubInclude HAIKU_TOP src tests servers app remote_long_string ;
 SubInclude HAIKU_TOP src tests servers app remote_reconnect ;
+SubInclude HAIKU_TOP src tests servers app remote_screen_bounds ;
 SubInclude HAIKU_TOP src tests servers app resize_limits ;
 SubInclude HAIKU_TOP src tests servers app scaled_source_rect ;
 SubInclude HAIKU_TOP src tests servers app round_trips ;
