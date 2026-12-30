@@ -2970,16 +2970,22 @@ vm_clone_area(team_id team, const char* name, void** address,
 			protectionMax = B_USER_PROTECTION;
 		if ((sourceArea->protection & (B_WRITE_AREA | B_KERNEL_WRITE_AREA)) == 0)
 			protectionMax &= ~B_WRITE_AREA;
-		if (((protection & B_USER_PROTECTION) & ~protectionMax) != 0) {
-#if KDEBUG
-			Team* team = thread_get_current_thread()->team;
-			dprintf("team \"%s\" (%" B_PRId32 ") attempted to clone area \"%s\" (%"
-				B_PRId32 ") with extra permissions (0x%x)!\n", team->Name(), team->id,
-				sourceArea->name, sourceID, protection);
-#endif
-			return B_NOT_ALLOWED;
-		}
 	}
+
+	// This goes for the team's own areas, too: the maximum protection of a
+	// file mapping depends on how the file was opened, and that of a clone on
+	// what its owner allowed.
+	if (!kernel && protectionMax != 0
+		&& ((protection & B_USER_PROTECTION) & ~protectionMax) != 0) {
+#if KDEBUG
+		Team* team = thread_get_current_thread()->team;
+		dprintf("team \"%s\" (%" B_PRId32 ") attempted to clone area \"%s\" (%"
+			B_PRId32 ") with extra permissions (0x%x)!\n", team->Name(), team->id,
+			sourceArea->name, sourceID, protection);
+#endif
+		return B_NOT_ALLOWED;
+	}
+
 	if (sourceArea->cache_type == CACHE_TYPE_NULL)
 		return B_NOT_ALLOWED;
 
@@ -5413,14 +5419,18 @@ vm_memcpy_physical_page(phys_addr_t to, phys_addr_t from)
 static inline bool
 validate_memory_range(const void* addr, size_t size)
 {
+	if (size == 0)
+		return true;
+
 	addr_t address = (addr_t)addr;
+	addr_t addressEnd = address + size - 1;
 
 	// Check for overflows on all addresses.
-	if ((address + size) < address)
+	if (addressEnd < address)
 		return false;
 
 	// Validate that the address range does not cross the kernel/user boundary.
-	return IS_USER_ADDRESS(address) == IS_USER_ADDRESS(address + size - 1);
+	return IS_USER_ADDRESS(address) == IS_USER_ADDRESS(addressEnd);
 }
 
 
