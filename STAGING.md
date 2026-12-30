@@ -10,7 +10,7 @@
 
 Based on main 710fed6998 (2026-12-30).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 69 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. On a Raspberry Pi 4, only the state before #2545, #2546 and #2547 was tested. Start `server_restart_test` on a freshly booted machine: if the installed libbe lacks #2449, input_server hangs after many restarts, and app_server then waits for it. For these builds only, `AS_SET_UI_SCALE` had another code, to fit the older systems on those machines. Not tested: a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
+Tested with app_server, libbe.so and libgame.so from this branch: all 72 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. On a Raspberry Pi 4, only the state before #2545, #2546 and #2547 was tested. Start `server_restart_test` on a freshly booted machine: if the installed libbe lacks #2449, input_server hangs after many restarts, and app_server then waits for it. For these builds only, `AS_SET_UI_SCALE` had another code, to fit the older systems on those machines. Not tested: a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
 
 ## In review now
 
@@ -94,3 +94,5 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 69 tests o
 - [#2547](https://github.com/RenkuOS/Source/pull/2547) libbe: free shared memory after app_server was restarted (on top of 2449 and 2533)
 - [#2552](https://github.com/RenkuOS/Source/pull/2552) app_server: scale composited bitmaps faster (on top of 2461)
 - Branch `perf/app_server-scaled-bitmaps-views` (PR follows): app_server: scale bitmaps fast in moved and scaled views (on top of 2552)
+- [#1599](https://github.com/RenkuOS/Source/pull/1599) and [#1600](https://github.com/RenkuOS/Source/pull/1600) app_server: skip per-pixel work for linear gradient spans with known colors
+- Branch `perf/app_server-gradients` (PR follows): app_server: fill gradients faster (on top of 2469 and 1600)
