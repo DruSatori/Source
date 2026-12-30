@@ -519,13 +519,6 @@ check_state(int setup)
 		archive.PrintToStream();
 	}
 
-	if (setup == 2) {
-		// Existing bug: _Attach() loses the low UI color to the view UI color.
-		expected.which[1] = expected.which[2];
-		expected.tint[1] = expected.tint[2];
-		expected.color[1] = expected.color[2];
-	}
-
 	BRegion clipping;
 	third.Lock();
 	third.AddChild(view);

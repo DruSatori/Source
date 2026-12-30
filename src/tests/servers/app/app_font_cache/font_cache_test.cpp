@@ -118,8 +118,7 @@ test_entry_goes_with_font()
 
 	FontStyle* style = add_font(manager, 0);
 	FontCacheEntry* entry
-		= FontCache::Default()->FontCacheEntryFor(ServerFont(*style), false,
-			false);
+		= FontCache::Default()->FontCacheEntryFor(ServerFont(*style), false, false);
 	if (entry == NULL)
 		fail("get a cache entry");
 	check(entry->CountReferences() == 2, "the entry of a font is cached");
@@ -177,7 +176,7 @@ test_new_entries_stay()
 	for (int32 i = 0; i < 140; i++) {
 		font.SetSize(60 + i);
 		for (int32 j = 0; j < 1000; j++)
-			cache->Recycle(cache->FontCacheEntryFor(font, false));
+			cache->Recycle(cache->FontCacheEntryFor(font, false, false));
 	}
 
 	// Our references keep the new entries from being deleted, but not from
@@ -185,7 +184,7 @@ test_new_entries_stay()
 	FontCacheEntry* entries[5];
 	for (int32 i = 0; i < 5; i++) {
 		font.SetSize(50 + i);
-		entries[i] = cache->FontCacheEntryFor(font, false);
+		entries[i] = cache->FontCacheEntryFor(font, false, false);
 		if (entries[i] == NULL)
 			fail("get a cache entry");
 	}
@@ -198,7 +197,7 @@ test_new_entries_stay()
 	check(cached == 5, "new entries replace old ones that were used more often");
 
 	font.SetFace(font.Face() | B_UNDERSCORE_FACE | B_STRIKEOUT_FACE);
-	FontCacheEntry* underscored = cache->FontCacheEntryFor(font, false);
+	FontCacheEntry* underscored = cache->FontCacheEntryFor(font, false, false);
 	check(underscored == entries[4], "underscored text has the same entry");
 	cache->Recycle(underscored);
 

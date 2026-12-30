@@ -353,11 +353,7 @@ draw_layer(Canvas& canvas, int32 right)
 
 
 /*!	With 4 bytes per pixel, a width of 2^29 + 129 pixels gave rows of 516
-	bytes. Such a layer cannot have a bitmap, so nothing must be drawn. A bad
-	app_server draws it: the 64 visible pixels of a row fit in 516 bytes, so
-	this writes nothing outside of the bitmap.
-	(An app_server that limits layers to the visible part may draw it, too;
-	this check has to change then.)
+	bytes. The layer has to be limited to the visible part, which is drawn.
 */
 static bool
 check_layer()
@@ -369,7 +365,7 @@ check_layer()
 
 	Canvas canvas(kSmallSize, kSmallSize);
 	draw_layer(canvas, (1 << 29) + 128);
-	return canvas.Shows(kWhite) && canvas.Fill(kRed);
+	return canvas.Shows(kRed);
 }
 
 

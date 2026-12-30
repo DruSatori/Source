@@ -609,6 +609,7 @@ DrawState::_CopyClipping(const DrawState& other)
 {
 	SetClippingRegion(other.fClippingRegion.Get());
 	SetAlphaMask(other.GetAlphaMask());
+	fPreviousHasClipping = other.fPreviousHasClipping;
 }
 
 
