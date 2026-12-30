@@ -299,6 +299,7 @@ SubInclude HAIKU_TOP src tests servers app inverse_clipping ;
 SubInclude HAIKU_TOP src tests servers app kerning ;
 SubInclude HAIKU_TOP src tests servers app lagging_get_mouse ;
 SubInclude HAIKU_TOP src tests servers app layer_offsets ;
+SubInclude HAIKU_TOP src tests servers app layer_begin_state ;
 SubInclude HAIKU_TOP src tests servers app layer_state ;
 SubInclude HAIKU_TOP src tests servers app layer_bounds ;
 SubInclude HAIKU_TOP src tests servers app layers_test ;
