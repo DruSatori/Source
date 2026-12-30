@@ -93,6 +93,6 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 72 tests o
 - [#2546](https://github.com/RenkuOS/Source/pull/2546) libbe: restore custom cursors after app_server was restarted (on top of 2449 and 2533)
 - [#2547](https://github.com/RenkuOS/Source/pull/2547) libbe: free shared memory after app_server was restarted (on top of 2449 and 2533)
 - [#2552](https://github.com/RenkuOS/Source/pull/2552) app_server: scale composited bitmaps faster (on top of 2461)
-- Branch `perf/app_server-scaled-bitmaps-views` (PR follows): app_server: scale bitmaps fast in moved and scaled views (on top of 2552)
+- [#2564](https://github.com/RenkuOS/Source/pull/2564) app_server: scale bitmaps fast in moved and scaled views (on top of 2552)
 - [#1599](https://github.com/RenkuOS/Source/pull/1599) and [#1600](https://github.com/RenkuOS/Source/pull/1600) app_server: skip per-pixel work for linear gradient spans with known colors
-- Branch `perf/app_server-gradients` (PR follows): app_server: fill gradients faster (on top of 2469 and 1600)
+- [#2565](https://github.com/RenkuOS/Source/pull/2565) app_server: fill gradients faster (on top of 2469 and 1600)
