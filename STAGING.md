@@ -10,7 +10,7 @@
 
 Based on main 6550b3eb7a (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 79 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. On a Raspberry Pi 4, the 79 tests and the real programs pass (`delayed_message_order_test` could not run the first time and then passed three times); `server_restart_test` was not run there. Start each run on a freshly booted machine: if the installed libbe lacks #2449, Tracker can hang after the first restart of app_server and input_server after many, and programs with file panels then don't open a window. For these builds only, `AS_SET_UI_SCALE` and the three codes for the scale of a workspace had other values, to fit the older systems on those machines. Not tested: a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
+Tested with app_server, libbe.so and libgame.so from this branch: all 87 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and #2626 to #2632 were added: without them, 79 tests and the real programs passed there.
 
 ## In review now
 
@@ -105,3 +105,11 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 79 tests o
 - [#2602](https://github.com/RenkuOS/Source/pull/2602) libbe: keep all pictures over a restart of app_server (on top of 2449)
 - [#2603](https://github.com/RenkuOS/Source/pull/2603) libbe: update fonts and scale after reconnecting to app_server (on top of 2449)
 - [#2604](https://github.com/RenkuOS/Source/pull/2604) app_server: answer Stack & Tile requests only when expected (on top of 2600)
+- [#2605](https://github.com/RenkuOS/Source/pull/2605) app_server: don't send uninitialized memory in glyph replies
+- [#2626](https://github.com/RenkuOS/Source/pull/2626) libbe: keep workspaces and limits after app_server was restarted (on top of 2449)
+- [#2627](https://github.com/RenkuOS/Source/pull/2627) libbe: keep the clipping region after app_server was restarted (on top of 2449)
+- [#2628](https://github.com/RenkuOS/Source/pull/2628) libbe: keep the cursor hidden after app_server was restarted (on top of 2546)
+- [#2629](https://github.com/RenkuOS/Source/pull/2629) app_server: restore the feel of windows leaving full screen
+- [#2630](https://github.com/RenkuOS/Source/pull/2630) libgame: don't crash if an inactive BWindowScreen is used
+- [#2631](https://github.com/RenkuOS/Source/pull/2631) libgame: reconnect direct windows after app_server was restarted (on top of 2598 and 2449)
+- [#2632](https://github.com/RenkuOS/Source/pull/2632) app_server: free the paths of fonts programs load
