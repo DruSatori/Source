@@ -1629,11 +1629,17 @@ vm_map_cache(VMAddressSpace* addressSpace, VMCache* cache, off_t offset,
 	if (mapping == REGION_PRIVATE_MAP) {
 		VMCache* newCache;
 
+		// The new cache may be merged with an anonymous source, so it must be
+		// of the same kind. (The caches of ramfs files are not swappable,
+		// either, but they are never merged.)
+		const bool swappable = cache->type != CACHE_TYPE_RAM
+			|| dynamic_cast<VMAnonymousNoSwapCache*>(cache) == NULL;
+
 		// create an anonymous cache
 		status = VMCacheFactory::CreateAnonymousCache(newCache,
 			(protection & B_STACK_AREA) != 0
 				|| (protection & B_OVERCOMMITTING_AREA) != 0, 0,
-			cache->GuardSize() / B_PAGE_SIZE, true, VM_PRIORITY_USER);
+			cache->GuardSize() / B_PAGE_SIZE, swappable, VM_PRIORITY_USER);
 		if (status != B_OK)
 			goto err1;
 
@@ -2912,29 +2918,24 @@ vm_clone_area(team_id team, const char* name, void** address,
 	if (status != B_OK)
 		return status;
 
-	// Check whether the source area exists and is cloneable. If so, mark it
-	// B_SHARED_AREA, so that we don't get problems with copy-on-write.
-	{
-		AddressSpaceWriteLocker locker;
-		VMArea* sourceArea;
-		status = locker.SetFromArea(sourceID, sourceArea);
-		if (status != B_OK)
-			return status;
+	protection |= B_SHARED_AREA;
 
-		if (!kernel && (sourceArea->protection & B_KERNEL_AREA) != 0)
-			return B_NOT_ALLOWED;
-
-		sourceArea->protection |= B_SHARED_AREA;
-		protection |= B_SHARED_AREA;
-	}
-
-	// Now lock both address spaces and actually do the cloning.
-
+	// Lock both address spaces.
 	MultiAddressSpaceLocker locker;
 	VMAddressSpace* sourceAddressSpace;
 	status = locker.AddArea(sourceID, false, &sourceAddressSpace);
 	if (status != B_OK)
 		return status;
+
+	// We set B_SHARED_AREA on the source area below, which needs a write lock.
+	// The flag has no effect on areas of the kernel, so don't lock out everyone
+	// else there.
+	const bool markSource = sourceAddressSpace != VMAddressSpace::Kernel();
+	if (markSource) {
+		status = locker.AddTeam(sourceAddressSpace->ID(), true);
+		if (status != B_OK)
+			return status;
+	}
 
 	VMAddressSpace* targetAddressSpace;
 	status = locker.AddTeam(team, true, &targetAddressSpace);
@@ -3004,6 +3005,12 @@ vm_clone_area(team_id team, const char* name, void** address,
 		kernel, &newArea, address);
 	if (status < B_OK)
 		return status;
+
+	// Mark the source area as shared, so that we don't get problems with
+	// copy-on-write. This must not happen if the cloning failed: fork() would
+	// no longer copy the area, but share it with the child.
+	if (markSource)
+		sourceArea->protection |= B_SHARED_AREA;
 
 	if (mapping != REGION_PRIVATE_MAP) {
 		// If the mapping is REGION_PRIVATE_MAP, vm_map_cache() needed to
@@ -6503,6 +6510,11 @@ _user_clone_area(const char* userName, void** userAddress, uint32 addressSpec,
 
 	if (addressSpec == B_EXACT_ADDRESS && IS_KERNEL_ADDRESS(address))
 		return B_BAD_VALUE;
+
+	// Find out now if we can't return the address: once the area has been
+	// cloned, it stays marked as shared.
+	if (user_memcpy(userAddress, &address, sizeof(address)) < B_OK)
+		return B_BAD_ADDRESS;
 
 	area_id clonedArea = vm_clone_area(VMAddressSpace::CurrentID(), name,
 		&address, addressSpec, protection, REGION_NO_PRIVATE_MAP, sourceArea,
