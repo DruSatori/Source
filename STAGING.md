@@ -10,7 +10,7 @@
 
 Based on main 3f9a96ad18 (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 99 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and everything from #2626 on were added: without them, 79 tests and the real programs passed there.
+Tested with app_server, libbe.so and libgame.so from this branch: all 106 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and everything from #2626 on were added: without them, 79 tests and the real programs passed there.
 
 ## In review now
 
@@ -124,3 +124,10 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 99 tests o
 - [#2645](https://github.com/RenkuOS/Source/pull/2645) app_server: hide the cursor only while a full screen window is seen (on top of 2629)
 - [#2646](https://github.com/RenkuOS/Source/pull/2646) app_server: keep workspace views updated if shown on another workspace
 - [#2647](https://github.com/RenkuOS/Source/pull/2647) app_server: don't show windows of other workspaces when minimized
+- [#2649](https://github.com/RenkuOS/Source/pull/2649) app_server: cache large glyphs, too
+- [#2650](https://github.com/RenkuOS/Source/pull/2650) libbe: reconnect windows that wait for a dialog (on top of 2642)
+- [#2651](https://github.com/RenkuOS/Source/pull/2651) libbe: fix a deadlock when draggers are switched on or off
+- [#2652](https://github.com/RenkuOS/Source/pull/2652) libbe: reconnect applications that wait for an alert (on top of 2449)
+- [#2653](https://github.com/RenkuOS/Source/pull/2653) app_server: ignore late replies of remote clients
+- [#2655](https://github.com/RenkuOS/Source/pull/2655) app_server: keep tiled windows on their workspace
+- [#2656](https://github.com/RenkuOS/Source/pull/2656) app_server: don't wait for a remote client that isn't there (on top of 2510 and 2512)
