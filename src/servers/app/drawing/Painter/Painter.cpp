@@ -2188,6 +2188,24 @@ Painter::_FillPath(VertexSource& path, const BGradient& gradient)
 }
 
 
+/*!	The same as agg::gradient_radial_focus with its default values, which has
+	its focus at the center. There, all that remains of its equation is the
+	distance from the center.
+*/
+struct gradient_centered_focus {
+	int calculate(int x, int y, int d) const
+	{
+		const double square = (double)x * x + (double)y * y;
+		// Farther away, the result may differ by 1, and span_gradient overflows.
+		if (square < (double)(1LL << 46))
+			return agg::iround(sqrt(square));
+		return fFar.calculate(x, y, d);
+	}
+
+	agg::gradient_radial_focus	fFar;
+};
+
+
 /*!	Gradient function for agg::span_gradient: 0 at the focus, the radius at the
 	circle, and in between the ratio of the distances from the focus to the
 	point and to the circle in that direction. agg::gradient_radial_focus does
@@ -2292,12 +2310,17 @@ Painter::_RasterizePath(VertexSource& path, const BGradient& gradient)
 			const float radius = radialGradient.Radius();
 			const int intRadius
 				= radius >= 1 ? (int)min_c(radius, (float)(1 << 26)) : 0;
-			RadialFocusGradient gradientFunction(radialGradient.Center(),
-				radialGradient.Focal(), intRadius);
 			_CalcRadialGradientTransform(radialGradient.Center(),
 				gradientTransform);
-			_RasterizePath(path, gradient, gradientFunction, gradientTransform,
-				intRadius);
+			if (radialGradient.Focal() == radialGradient.Center()) {
+				_RasterizePath(path, gradient, gradient_centered_focus(),
+					gradientTransform, intRadius);
+			} else {
+				_RasterizePath(path, gradient,
+					RadialFocusGradient(radialGradient.Center(),
+						radialGradient.Focal(), intRadius),
+					gradientTransform, intRadius);
+			}
 			break;
 		}
 		case BGradient::TYPE_DIAMOND:
