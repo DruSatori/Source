@@ -287,6 +287,7 @@ SubInclude HAIKU_TOP src tests servers app find_view ;
 SubInclude HAIKU_TOP src tests servers app following ;
 SubInclude HAIKU_TOP src tests servers app font_rename ;
 SubInclude HAIKU_TOP src tests servers app full_port_input ;
+SubInclude HAIKU_TOP src tests servers app font_file_path ;
 SubInclude HAIKU_TOP src tests servers app font_spacing ;
 SubInclude HAIKU_TOP src tests servers app get_mouse_lock ;
 SubInclude HAIKU_TOP src tests servers app full_port_update ;
