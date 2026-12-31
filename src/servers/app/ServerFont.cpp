@@ -735,6 +735,9 @@ ServerFont::GetHasGlyphs(const char* string, int32 numBytes, int32 numChars, boo
 	if (string == NULL || numBytes <= 0 || numChars <= 0 || hasArray == NULL)
 		return B_BAD_DATA;
 
+	// The string may have fewer characters than the caller asks for.
+	memset(hasArray, 0, numChars * sizeof(bool));
+
 	FontCacheEntry* entry = NULL;
 	FontCacheReference cacheReference;
 	BObjectList<FontCacheReference, true> fallbacks(21);
@@ -807,6 +810,9 @@ ServerFont::GetEdges(const char* string, int32 numBytes, int32 numChars,
 {
 	if (string == NULL || numBytes <= 0 || numChars <= 0 || edges == NULL)
 		return B_BAD_DATA;
+
+	// The string may have fewer characters than the caller asks for.
+	memset(edges, 0, numChars * sizeof(edge_info));
 
 	EdgesConsumer consumer(edges, fSize);
 	if (GlyphLayoutEngine::LayoutGlyphs(consumer, *this, string, numBytes,
@@ -941,6 +947,9 @@ ServerFont::GetEscapements(const char* string, int32 numBytes, int32 numChars,
 {
 	if (string == NULL || numBytes <= 0 || numChars <= 0 || widthArray == NULL)
 		return B_BAD_DATA;
+
+	// The string may have fewer characters than the caller asks for.
+	memset(widthArray, 0, numChars * sizeof(float));
 
 	WidthEscapementConsumer consumer(widthArray, fSize);
 	if (GlyphLayoutEngine::LayoutGlyphs(consumer, *this, string, numBytes,
