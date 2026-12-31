@@ -8,9 +8,9 @@
 - app_server, libbe.so and libgame.so belong together. Take all three from the same build.
 - A fix that main has taken goes off the list below.
 
-Based on main 6550b3eb7a (2026-12-31).
+Based on main 3f9a96ad18 (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 87 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and #2626 to #2632 were added: without them, 79 tests and the real programs passed there.
+Tested with app_server, libbe.so and libgame.so from this branch: all 91 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and everything from #2626 on were added: without them, 79 tests and the real programs passed there.
 
 ## In review now
 
@@ -94,8 +94,7 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 87 tests o
 - [#2547](https://github.com/RenkuOS/Source/pull/2547) libbe: free shared memory after app_server was restarted (on top of 2449 and 2533)
 - [#2552](https://github.com/RenkuOS/Source/pull/2552) app_server: scale composited bitmaps faster (on top of 2461)
 - [#2564](https://github.com/RenkuOS/Source/pull/2564) app_server: scale bitmaps fast in moved and scaled views (on top of 2552)
-- [#1599](https://github.com/RenkuOS/Source/pull/1599) and [#1600](https://github.com/RenkuOS/Source/pull/1600) app_server: skip per-pixel work for linear gradient spans with known colors
-- [#2565](https://github.com/RenkuOS/Source/pull/2565) app_server: fill gradients faster (on top of 2469 and 1600)
+- [#2565](https://github.com/RenkuOS/Source/pull/2565) app_server: fill gradients faster (on top of 2469)
 - [#2596](https://github.com/RenkuOS/Source/pull/2596) app_server: honor the focal point of radial gradients
 - [#2597](https://github.com/RenkuOS/Source/pull/2597) HaikuDepot: don't lay out text with unset widths
 - [#2598](https://github.com/RenkuOS/Source/pull/2598) libgame: stop direct windows that lose app_server
@@ -113,3 +112,6 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 87 tests o
 - [#2630](https://github.com/RenkuOS/Source/pull/2630) libgame: don't crash if an inactive BWindowScreen is used
 - [#2631](https://github.com/RenkuOS/Source/pull/2631) libgame: reconnect direct windows after app_server was restarted (on top of 2598 and 2449)
 - [#2632](https://github.com/RenkuOS/Source/pull/2632) app_server: free the paths of fonts programs load
+- [#2636](https://github.com/RenkuOS/Source/pull/2636) libgame: don't wait for the app_server link to map direct windows (on top of 2598; takes the place of the `DirectWindow.cpp` part of 2480)
+- [#2637](https://github.com/RenkuOS/Source/pull/2637) libbe: return the errors of window stack requests
+- [#2638](https://github.com/RenkuOS/Source/pull/2638) app_server: free glyph shapes when out of memory
