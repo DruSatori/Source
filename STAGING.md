@@ -10,7 +10,7 @@
 
 Based on main 3f9a96ad18 (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 91 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and everything from #2626 on were added: without them, 79 tests and the real programs passed there.
+Tested with app_server, libbe.so and libgame.so from this branch: all 99 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and everything from #2626 on were added: without them, 79 tests and the real programs passed there.
 
 ## In review now
 
@@ -115,3 +115,12 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 91 tests o
 - [#2636](https://github.com/RenkuOS/Source/pull/2636) libgame: don't wait for the app_server link to map direct windows (on top of 2598; takes the place of the `DirectWindow.cpp` part of 2480)
 - [#2637](https://github.com/RenkuOS/Source/pull/2637) libbe: return the errors of window stack requests
 - [#2638](https://github.com/RenkuOS/Source/pull/2638) app_server: free glyph shapes when out of memory
+- [#2639](https://github.com/RenkuOS/Source/pull/2639) app_server: refuse font instances that don't exist
+- [#2640](https://github.com/RenkuOS/Source/pull/2640) app_server: limit how many characters programs ask about
+- [#2641](https://github.com/RenkuOS/Source/pull/2641) libgame: keep the mode of a BWindowScreen that is left (on top of 2630)
+- [#2642](https://github.com/RenkuOS/Source/pull/2642) libbe: keep window subsets after app_server was restarted (on top of 2626 and 2449)
+- [#2643](https://github.com/RenkuOS/Source/pull/2643) app_server: don't hang when input_server does
+- [#2644](https://github.com/RenkuOS/Source/pull/2644) app_server: don't use closed windows in window subsets
+- [#2645](https://github.com/RenkuOS/Source/pull/2645) app_server: hide the cursor only while a full screen window is seen (on top of 2629)
+- [#2646](https://github.com/RenkuOS/Source/pull/2646) app_server: keep workspace views updated if shown on another workspace
+- [#2647](https://github.com/RenkuOS/Source/pull/2647) app_server: don't show windows of other workspaces when minimized
