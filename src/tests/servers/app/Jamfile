@@ -327,6 +327,7 @@ SubInclude HAIKU_TOP src tests servers app picture_state ;
 SubInclude HAIKU_TOP src tests servers app picture_pattern_font ;
 SubInclude HAIKU_TOP src tests servers app picture_blend_layer ;
 SubInclude HAIKU_TOP src tests servers app picture_loaded_font ;
+SubInclude HAIKU_TOP src tests servers app picture_reconnect ;
 SubInclude HAIKU_TOP src tests servers app playground ;
 SubInclude HAIKU_TOP src tests servers app pulsed_drawing ;
 SubInclude HAIKU_TOP src tests servers app pushed_states ;
