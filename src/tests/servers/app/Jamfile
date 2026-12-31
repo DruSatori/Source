@@ -338,6 +338,7 @@ SubInclude HAIKU_TOP src tests servers app remote_reconnect ;
 SubInclude HAIKU_TOP src tests servers app remote_screen_bounds ;
 SubInclude HAIKU_TOP src tests servers app remote_new_client_state ;
 SubInclude HAIKU_TOP src tests servers app remote_shrunk_clipping ;
+SubInclude HAIKU_TOP src tests servers app reconnect_fonts ;
 SubInclude HAIKU_TOP src tests servers app resize_limits ;
 SubInclude HAIKU_TOP src tests servers app scaled_composite ;
 SubInclude HAIKU_TOP src tests servers app scaled_source_rect ;
