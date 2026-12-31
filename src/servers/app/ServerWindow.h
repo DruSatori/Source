@@ -105,6 +105,7 @@ public:
 									{ return fDirectWindowInfo.IsSet(); }
 			bool				IsDirectlyAccessing() const
 									{ return fIsDirectlyAccessing; }
+			bool				IsDirectFullScreen() const;
 
 			void				ResyncDrawState();
 
@@ -134,7 +135,6 @@ private:
 
 			void				_RedrawIfRequested();
 			void				_ResizeToFullScreen();
-			void				_RestoreCursor();
 			status_t			_EnableDirectWindowMode();
 			void				_DirectWindowSetFullScreen(bool set);
 

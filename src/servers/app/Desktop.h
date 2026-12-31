@@ -261,6 +261,7 @@ public:
 
 			void				SetFocusWindow(Window* window = NULL);
 			void				SetFocusLocked(const Window* window);
+			void				UpdateCursorVisibility();
 
 			Window*				FindWindowByClientToken(int32 token,
 									team_id teamID);
@@ -341,6 +342,7 @@ private:
 			void				_ShowWindow(Window* window,
 									bool affectsOtherWindows = true);
 			void				_HideWindow(Window* window);
+			bool				_HasFullScreenWindow();
 
 			void				_UpdateSubsetWorkspaces(Window* window,
 									int32 previousIndex = -1,
