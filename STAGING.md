@@ -10,7 +10,7 @@
 
 Based on main 3f9a96ad18 (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 106 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. Not run on the Raspberry Pi 4 since #2605 and everything from #2626 on were added: without them, 79 tests and the real programs passed there.
+Tested with app_server, libbe.so and libgame.so from this branch: all 106 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. On a Raspberry Pi 4 (arm64), 102 tests, the real programs and `server_restart_test` twice pass. The other four skipped themselves: `direct_window_cursor_test` can't get the frame buffer there, the screen has no mode for `window_screen_inactive_test` and `window_screen_mode_test`, and its workspaces had different modes for `workspaces_view_test`.
 
 ## In review now
 
