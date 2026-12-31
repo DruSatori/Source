@@ -27,6 +27,8 @@ class BApplication::Private {
 			{ return (server_read_only_memory*)be_app->fServerReadOnlyMemory; }
 
 		static const color_map* ServerColorMap();
+
+		static void ReconnectIfNeeded();
 };
 
 #endif	// _APPLICATION_PRIVATE_H
