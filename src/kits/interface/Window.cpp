@@ -841,6 +841,8 @@ BWindow::MessageReceived(BMessage* message)
 			}
 
 			EnableUpdates();
+			// app_server starts direct access when it shows the window
+			Perform(PERFORM_CODE_RECONNECT_DIRECT_WINDOW, NULL);
 			_SendShowOrHideMessage();
 		}
 
