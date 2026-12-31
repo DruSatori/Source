@@ -336,6 +336,7 @@ SubInclude HAIKU_TOP src tests servers app pulsed_drawing ;
 SubInclude HAIKU_TOP src tests servers app pushed_states ;
 SubInclude HAIKU_TOP src tests servers app reconnect_clipping ;
 SubInclude HAIKU_TOP src tests servers app reconnect_hidden_cursor ;
+SubInclude HAIKU_TOP src tests servers app reconnect_window ;
 SubInclude HAIKU_TOP src tests servers app regularapps ;
 SubInclude HAIKU_TOP src tests servers app reserved_ranges ;
 SubInclude HAIKU_TOP src tests servers app remote_long_string ;

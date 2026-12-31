@@ -423,7 +423,7 @@ private:
 			BRect				fScaleFrame;
 			BRect				fScaleTakenFrame;
 
-			uint32				_reserved[1];
+			uint32				fWorkspaces;
 };
 
 

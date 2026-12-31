@@ -820,10 +820,25 @@ BWindow::MessageReceived(BMessage* message)
 		if (message->what == kMsgAppServerStarted
 			&& (fLink->SenderPort() < 0
 				|| get_team_info(fLink->TargetTeam(), &serverInfo) != B_OK)) {
-			_CreateServerWindow(0);
+			const float minWidth = fMinWidth;
+			const float maxWidth = fMaxWidth;
+			const float minHeight = fMinHeight;
+			const float maxHeight = fMaxHeight;
+			const float maxZoomWidth = fMaxZoomWidth;
+			const float maxZoomHeight = fMaxZoomHeight;
+				// replaced by those of a new window
+
+			_CreateServerWindow(fWorkspaces);
 
 			// connect all views to the server again
 			fTopView->_CreateSelf();
+
+			SetSizeLimits(minWidth, maxWidth, minHeight, maxHeight);
+			SetZoomLimits(maxZoomWidth, maxZoomHeight);
+			if (fMinimized) {
+				fLink->StartMessage(AS_MINIMIZE_WINDOW);
+				fLink->Attach<bool>(true);
+			}
 
 			EnableUpdates();
 			_SendShowOrHideMessage();
@@ -1209,6 +1224,7 @@ FrameMoved(origin);
 				uint32 newWorkspace;
 				if (message->FindInt32("old", (int32*)&oldWorkspace) == B_OK
 					&& message->FindInt32("new", (int32*)&newWorkspace) == B_OK) {
+					fWorkspaces = newWorkspace;
 					_PropagateMessageToChildViews(message);
 					// call hook method
 					WorkspacesChanged(oldWorkspace, newWorkspace);
@@ -3008,6 +3024,7 @@ BWindow::_InitData(BRect frame, const char* title, window_look look,
 	fMenuSem = -1;
 
 	fMinimized = false;
+	fWorkspaces = workspace;
 
 	fScaleAtMinWidth = false;
 	fScaleAtMinHeight = false;
@@ -3100,6 +3117,8 @@ BWindow::_CreateServerWindow(uint32 workspace, int32 bitmapToken)
 		fLink->Read<float>(&fMaxWidth);
 		fLink->Read<float>(&fMinHeight);
 		fLink->Read<float>(&fMaxHeight);
+		fLink->Read<uint32>(&fWorkspaces);
+			// stays as it is if app_server is older and doesn't send it
 
 		fMaxZoomWidth = fMaxWidth;
 		fMaxZoomHeight = fMaxHeight;
