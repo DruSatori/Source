@@ -76,6 +76,8 @@ static area_id sReplacedReadOnlyArea = -1;
 
 static BCursor* sAppCursor;
 	// what SetCursor() was last called with, protected by the AppServerLink
+static int32 sCursorHideLevel;
+	// the same as in app_server, protected by the AppServerLink
 
 
 enum {
@@ -350,6 +352,7 @@ BApplication::~BApplication()
 		BPrivate::AppServerLink link;
 		delete sAppCursor;
 		sAppCursor = NULL;
+		sCursorHideLevel = 0;
 		link.StartMessage(B_QUIT_REQUESTED);
 		link.Flush();
 	}
@@ -895,6 +898,8 @@ void
 BApplication::ShowCursor()
 {
 	BPrivate::AppServerLink link;
+	if (sCursorHideLevel > 0)
+		sCursorHideLevel--;
 	link.StartMessage(AS_SHOW_CURSOR);
 	link.Flush();
 }
@@ -904,6 +909,7 @@ void
 BApplication::HideCursor()
 {
 	BPrivate::AppServerLink link;
+	sCursorHideLevel++;
 	link.StartMessage(AS_HIDE_CURSOR);
 	link.Flush();
 }
@@ -1592,6 +1598,11 @@ BApplication::_ReconnectToServer()
 		BCursor::_ReconnectToAppServer();
 		if (sAppCursor != NULL)
 			SetCursor(sAppCursor, false);
+		if (sCursorHideLevel > 0) {
+			fServerLink->StartMessage(AS_RESTORE_CURSOR_HIDE_LEVEL);
+			fServerLink->Attach<int32>(sCursorHideLevel);
+			fServerLink->Flush();
+		}
 		reconnect_bitmaps_to_app_server();
 	}
 
