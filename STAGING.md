@@ -8,9 +8,9 @@
 - app_server, libbe.so and libgame.so belong together. Take all three from the same build.
 - A fix that main has taken goes off the list below.
 
-Based on main 710fed6998 (2026-12-30).
+Based on main 6550b3eb7a (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 72 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. On a Raspberry Pi 4, only the state before #2545, #2546 and #2547 was tested. Start `server_restart_test` on a freshly booted machine: if the installed libbe lacks #2449, input_server hangs after many restarts, and app_server then waits for it. For these builds only, `AS_SET_UI_SCALE` had another code, to fit the older systems on those machines. Not tested: a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
+Tested with app_server, libbe.so and libgame.so from this branch: all 79 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64) and in an arm64 virtual machine. On a Raspberry Pi 4, the 79 tests and the real programs pass (`delayed_message_order_test` could not run the first time and then passed three times); `server_restart_test` was not run there. Start each run on a freshly booted machine: if the installed libbe lacks #2449, Tracker can hang after the first restart of app_server and input_server after many, and programs with file panels then don't open a window. For these builds only, `AS_SET_UI_SCALE` and the three codes for the scale of a workspace had other values, to fit the older systems on those machines. Not tested: a complete image, 32 bit builds with gcc 2.95, and the kernel change of #2503 on real hardware.
 
 ## In review now
 
@@ -96,3 +96,12 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 72 tests o
 - [#2564](https://github.com/RenkuOS/Source/pull/2564) app_server: scale bitmaps fast in moved and scaled views (on top of 2552)
 - [#1599](https://github.com/RenkuOS/Source/pull/1599) and [#1600](https://github.com/RenkuOS/Source/pull/1600) app_server: skip per-pixel work for linear gradient spans with known colors
 - [#2565](https://github.com/RenkuOS/Source/pull/2565) app_server: fill gradients faster (on top of 2469 and 1600)
+- [#2596](https://github.com/RenkuOS/Source/pull/2596) app_server: honor the focal point of radial gradients
+- [#2597](https://github.com/RenkuOS/Source/pull/2597) HaikuDepot: don't lay out text with unset widths
+- [#2598](https://github.com/RenkuOS/Source/pull/2598) libgame: stop direct windows that lose app_server
+- [#2599](https://github.com/RenkuOS/Source/pull/2599) libbe: map the shared colors read-only
+- [#2600](https://github.com/RenkuOS/Source/pull/2600) app_server: check the tab counts of groups to restore
+- [#2601](https://github.com/RenkuOS/Source/pull/2601) app_server: scale the font of a view state from the client (on top of 2464)
+- [#2602](https://github.com/RenkuOS/Source/pull/2602) libbe: keep all pictures over a restart of app_server (on top of 2449)
+- [#2603](https://github.com/RenkuOS/Source/pull/2603) libbe: update fonts and scale after reconnecting to app_server (on top of 2449)
+- [#2604](https://github.com/RenkuOS/Source/pull/2604) app_server: answer Stack & Tile requests only when expected (on top of 2600)
