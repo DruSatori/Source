@@ -280,6 +280,7 @@ SubInclude HAIKU_TOP src tests servers app direct_window_buffers ;
 SubInclude HAIKU_TOP src tests servers app direct_window_idle ;
 SubInclude HAIKU_TOP src tests servers app direct_window_cursor ;
 SubInclude HAIKU_TOP src tests servers app direct_window_full_screen ;
+SubInclude HAIKU_TOP src tests servers app dirty_rect ;
 SubInclude HAIKU_TOP src tests servers app draw_after_children ;
 SubInclude HAIKU_TOP src tests servers app draw_string_offsets ;
 SubInclude HAIKU_TOP src tests servers app drawing_debugger ;
