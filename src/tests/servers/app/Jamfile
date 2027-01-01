@@ -265,6 +265,7 @@ SubInclude HAIKU_TOP src tests servers app constant_alpha ;
 SubInclude HAIKU_TOP src tests servers app clipped_color_glyphs ;
 SubInclude HAIKU_TOP src tests servers app clip_with_transform ;
 SubInclude HAIKU_TOP src tests servers app composite_subpixel ;
+SubInclude HAIKU_TOP src tests servers app conic_gradient ;
 SubInclude HAIKU_TOP src tests servers app constrain_clipping_region ;
 SubInclude HAIKU_TOP src tests servers app copy_bitmap_soft_clip ;
 SubInclude HAIKU_TOP src tests servers app copy_bits ;
