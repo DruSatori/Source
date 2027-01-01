@@ -817,8 +817,9 @@ Desktop::SetCursor(ServerCursor* newCursor)
 
 
 ServerCursorReference
-Desktop::Cursor() const
+Desktop::Cursor()
 {
+	AutoReadLocker _(fWindowLock);
 	return fCursor;
 }
 
