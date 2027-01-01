@@ -8,9 +8,9 @@
 - app_server, libbe.so and libgame.so belong together. Take all three from the same build.
 - A fix that main has taken goes off the list below.
 
-Based on main a9d43d758f (2026-12-31).
+Based on main e6c9090206 (2027-01-01).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 136 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2733.
+Tested with app_server, libbe.so and libgame.so from this branch: all 138 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2735.
 
 ## In review now
 
@@ -166,3 +166,5 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 136 tests 
 - [#2731](https://github.com/RenkuOS/Source/pull/2731) app_server: don't draw outside of the parent view
 - [#2732](https://github.com/RenkuOS/Source/pull/2732) app_server: keep the new place of windows moved on another workspace
 - [#2733](https://github.com/RenkuOS/Source/pull/2733) app_server: scale tiled view bitmaps
+- [#2734](https://github.com/RenkuOS/Source/pull/2734) app_server: clip only once in layers
+- [#2735](https://github.com/RenkuOS/Source/pull/2735) app_server: don't draw thin ellipses too long
