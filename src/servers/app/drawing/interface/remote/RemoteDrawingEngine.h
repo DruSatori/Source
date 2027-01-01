@@ -179,6 +179,8 @@ private:
 			int32				fYOffset;
 			BRegion				fClippingRegion;
 			float				fExtendWidth;
+			BAffineTransform	fScreenTransform;
+									// as sent to the client
 
 			bool				fCallbackAdded;
 			sem_id				fResultNotify;
