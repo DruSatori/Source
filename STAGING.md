@@ -10,7 +10,7 @@
 
 Based on main e6c9090206 (2027-01-01).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 138 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2735.
+Tested with app_server, libbe.so and libgame.so from this branch: all 142 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2781.
 
 ## In review now
 
@@ -168,3 +168,7 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 138 tests 
 - [#2733](https://github.com/RenkuOS/Source/pull/2733) app_server: scale tiled view bitmaps
 - [#2734](https://github.com/RenkuOS/Source/pull/2734) app_server: clip only once in layers
 - [#2735](https://github.com/RenkuOS/Source/pull/2735) app_server: don't draw thin ellipses too long
+- [#2778](https://github.com/RenkuOS/Source/pull/2778) app_server: keep thin pens thin in pictures
+- [#2779](https://github.com/RenkuOS/Source/pull/2779) app_server: clip single dots to shapes and pictures
+- [#2780](https://github.com/RenkuOS/Source/pull/2780) app_server: round negative origins down
+- [#2781](https://github.com/RenkuOS/Source/pull/2781) app_server: draw a window completely when it changes in the lamp effect
