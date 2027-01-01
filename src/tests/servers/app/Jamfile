@@ -373,6 +373,7 @@ SubInclude HAIKU_TOP src tests servers app screen_observer_frames ;
 SubInclude HAIKU_TOP src tests servers app same_name_fonts ;
 SubInclude HAIKU_TOP src tests servers app restore_group ;
 SubInclude HAIKU_TOP src tests servers app scaled_text ;
+SubInclude HAIKU_TOP src tests servers app round_rect_radius ;
 SubInclude HAIKU_TOP src tests servers app scrollbar ;
 SubInclude HAIKU_TOP src tests servers app scrolling ;
 SubInclude HAIKU_TOP src tests servers app server_restart ;
