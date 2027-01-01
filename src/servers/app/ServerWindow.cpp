@@ -4357,12 +4357,11 @@ ServerWindow::_DispatchPictureMessage(int32 code, BPrivate::LinkReceiver& link)
 			return false;
 		}
 
-// TODO: disabled without explanation in hrev19264. investigate problem and enable
-#if 0
 		case AS_VIEW_SET_BLENDING_MODE:
 		{
 			ViewBlendingModeInfo info;
-			link.Read<ViewBlendingModeInfo>(&info);
+			if (link.Read<ViewBlendingModeInfo>(&info) != B_OK)
+				break;
 
 			picture->WriteSetBlendingMode(info.sourceAlpha, info.alphaFunction);
 
@@ -4372,7 +4371,6 @@ ServerWindow::_DispatchPictureMessage(int32 code, BPrivate::LinkReceiver& link)
 				info.alphaFunction);
 			break;
 		}
-#endif
 		default:
 			return false;
 	}

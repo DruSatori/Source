@@ -69,6 +69,11 @@ public:
 		return fVisibleBounds;
 	}
 
+	virtual	bool IsTransparent() const
+	{
+		return true;
+	}
+
 protected:
 	virtual void _LocalToScreenTransform(SimpleTransform&) const
 	{
