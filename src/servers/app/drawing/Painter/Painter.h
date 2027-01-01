@@ -265,6 +265,7 @@ public:
 
 			void				SetRendererOffset(int32 offsetX,
 									int32 offsetY);
+			void				SetTransparentTarget(bool transparent);
 
 private:
 			float				_Align(float coord, bool round,

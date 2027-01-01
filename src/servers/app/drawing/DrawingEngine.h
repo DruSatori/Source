@@ -202,6 +202,7 @@ public:
 	virtual	void			ClippingRegionChanged(const BRegion* region);
 
 			void			SetRendererOffset(int32 offsetX, int32 offsetY);
+			void			SetTransparentTarget(bool transparent);
 
 private:
 	friend class DrawTransaction;
