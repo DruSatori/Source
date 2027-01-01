@@ -8,9 +8,9 @@
 - app_server, libbe.so and libgame.so belong together. Take all three from the same build.
 - A fix that main has taken goes off the list below.
 
-Based on main 3f9a96ad18 (2026-12-31).
+Based on main a9d43d758f (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 106 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. On a Raspberry Pi 4 (arm64), 102 tests, the real programs and `server_restart_test` twice pass. The other four skipped themselves: `direct_window_cursor_test` can't get the frame buffer there, the screen has no mode for `window_screen_inactive_test` and `window_screen_mode_test`, and its workspaces had different modes for `workspaces_view_test`.
+Tested with app_server, libbe.so and libgame.so from this branch: all 119 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last two fixes, 2694 and 2695, were added after these runs; with them, everything was built again and the ten remote desktop tests pass on both. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2698.
 
 ## In review now
 
@@ -131,3 +131,17 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 106 tests 
 - [#2653](https://github.com/RenkuOS/Source/pull/2653) app_server: ignore late replies of remote clients
 - [#2655](https://github.com/RenkuOS/Source/pull/2655) app_server: keep tiled windows on their workspace
 - [#2656](https://github.com/RenkuOS/Source/pull/2656) app_server: don't wait for a remote client that isn't there (on top of 2510 and 2512)
+- [#2685](https://github.com/RenkuOS/Source/pull/2685) app_server: fix transforms, tiles and recorded text on remote desktops
+- [#2686](https://github.com/RenkuOS/Source/pull/2686) RemoteDesktop: fix pen size, redrawn areas and crashes with long data
+- [#2687](https://github.com/RenkuOS/Source/pull/2687) app_server: smooth edges in the B_ALPHA_COMPOSITE_* modes with LCD smoothing
+- [#2688](https://github.com/RenkuOS/Source/pull/2688) app_server: draw conic gradients all the way around, from their angle
+- [#2689](https://github.com/RenkuOS/Source/pull/2689) app_server: cover thirds of pixels correctly with LCD smoothing
+- [#2690](https://github.com/RenkuOS/Source/pull/2690) app_server: stroke rects and polygons sharply in transformed views
+- [#2691](https://github.com/RenkuOS/Source/pull/2691) app_server: stroke rects one pixel wide or high correctly
+- [#2692](https://github.com/RenkuOS/Source/pull/2692) app_server: don't crash when drawing into very wide bitmaps
+- [#2693](https://github.com/RenkuOS/Source/pull/2693) app_server: draw nearly transparent patterns as transparent
+- [#2694](https://github.com/RenkuOS/Source/pull/2694) app_server: send transformed drawing to remote desktops (on top of 2685)
+- [#2695](https://github.com/RenkuOS/Source/pull/2695) RemoteDesktop: redraw the right area for transformed drawing (on top of 2686)
+- [#2696](https://github.com/RenkuOS/Source/pull/2696) libbe: close menus without a choice when app_server is gone (on top of 2449)
+- [#2697](https://github.com/RenkuOS/Source/pull/2697) libbe: reconnect applications that wait for a print panel (on top of 2652)
+- [#2698](https://github.com/RenkuOS/Source/pull/2698) libbe: restore view bitmaps after app_server was restarted (on top of 2537)
