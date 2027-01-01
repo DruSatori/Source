@@ -589,7 +589,7 @@ Painter::StrokeLine(BPoint a, BPoint b)
 			// Tweak ends to "include" the pixel at the index,
 			// we need to do this in order to produce results like R5,
 			// where coordinates were inclusive
-			return _StrokePath(fPath, B_SQUARE_CAP);
+			return _StrokePath(fPath, B_SQUARE_CAP, fLineJoinMode);
 		}
 		return _StrokePath(fPath);
 	}
@@ -631,7 +631,7 @@ Painter::StrokeLine(BPoint a, BPoint b, const BGradient& gradient)
 			// Tweak ends to "include" the pixel at the index,
 			// we need to do this in order to produce results like R5,
 			// where coordinates were inclusive
-			return _StrokePath(fPath, B_SQUARE_CAP, gradient);
+			return _StrokePath(fPath, B_SQUARE_CAP, gradient, fLineJoinMode);
 		}
 		return _StrokePath(fPath, gradient);
 	}
@@ -1417,7 +1417,9 @@ Painter::AlignEllipseRect(BRect* rect, bool filled) const
 }
 
 
-// DrawEllipse
+/*!	Ellipses and arcs have no corners, so they always get round joins. Others
+	would stick out at the tips of thin ellipses.
+*/
 BRect
 Painter::DrawEllipse(BRect r, bool fill) const
 {
@@ -1440,7 +1442,7 @@ Painter::DrawEllipse(BRect r, bool fill) const
 	if (fill)
 		return _FillPath(path);
 	else
-		return _StrokePath(path);
+		return _StrokePath(path, fLineCapMode, B_ROUND_JOIN);
 }
 
 
@@ -1467,7 +1469,7 @@ Painter::DrawEllipse(BRect r, bool fill, const BGradient& gradient)
 	if (fill)
 		return _FillPath(path, gradient);
 	else
-		return _StrokePath(path, gradient);
+		return _StrokePath(path, fLineCapMode, gradient, B_ROUND_JOIN);
 }
 
 
@@ -1488,7 +1490,7 @@ Painter::StrokeArc(BPoint center, float xRadius, float yRadius, float angle,
 	agg::conv_curve<agg::bezier_arc> path(arc);
 	path.approximation_scale(2.0);
 
-	return _StrokePath(path);
+	return _StrokePath(path, fLineCapMode, B_ROUND_JOIN);
 }
 
 
@@ -1509,7 +1511,7 @@ Painter::StrokeArc(BPoint center, float xRadius, float yRadius, float angle,
 	agg::conv_curve<agg::bezier_arc> path(arc);
 	path.approximation_scale(2.0);
 
-	return _StrokePath(path, gradient);
+	return _StrokePath(path, fLineCapMode, gradient, B_ROUND_JOIN);
 }
 
 
@@ -2175,13 +2177,13 @@ template<class VertexSource>
 BRect
 Painter::_StrokePath(VertexSource& path) const
 {
-	return _StrokePath(path, fLineCapMode);
+	return _StrokePath(path, fLineCapMode, fLineJoinMode);
 }
 
 
 template<class VertexSource>
 BRect
-Painter::_StrokePath(VertexSource& path, cap_mode capMode) const
+Painter::_StrokePath(VertexSource& path, cap_mode capMode, join_mode joinMode) const
 {
 	// the outline of a stroke may overlap itself
 	fInternal.SetFillingRule(agg::fill_non_zero);
@@ -2190,7 +2192,7 @@ Painter::_StrokePath(VertexSource& path, cap_mode capMode) const
 	stroke.width(fPenSize);
 
 	stroke.line_cap(agg_line_cap_mode_for(capMode));
-	stroke.line_join(agg_line_join_mode_for(fLineJoinMode));
+	stroke.line_join(agg_line_join_mode_for(joinMode));
 	stroke.miter_limit(fMiterLimit);
 
 	if (fIdentityTransform)
@@ -2208,13 +2210,14 @@ template<class VertexSource>
 BRect
 Painter::_StrokePath(VertexSource& path, const BGradient& gradient)
 {
-	return _StrokePath(path, fLineCapMode, gradient);
+	return _StrokePath(path, fLineCapMode, gradient, fLineJoinMode);
 }
 
 
 template<class VertexSource>
 BRect
-Painter::_StrokePath(VertexSource& path, cap_mode capMode, const BGradient& gradient)
+Painter::_StrokePath(VertexSource& path, cap_mode capMode, const BGradient& gradient,
+	join_mode joinMode)
 {
 	// the outline of a stroke may overlap itself
 	fInternal.SetFillingRule(agg::fill_non_zero);
@@ -2223,7 +2226,7 @@ Painter::_StrokePath(VertexSource& path, cap_mode capMode, const BGradient& grad
 	stroke.width(fPenSize);
 
 	stroke.line_cap(agg_line_cap_mode_for(capMode));
-	stroke.line_join(agg_line_join_mode_for(fLineJoinMode));
+	stroke.line_join(agg_line_join_mode_for(joinMode));
 	stroke.miter_limit(fMiterLimit);
 
 	if (fIdentityTransform)
