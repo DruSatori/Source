@@ -306,6 +306,7 @@ SubInclude HAIKU_TOP src tests servers app gradient_stops ;
 SubInclude HAIKU_TOP src tests servers app gradients ;
 SubInclude HAIKU_TOP src tests servers app hidden_layers ;
 SubInclude HAIKU_TOP src tests servers app hide_and_show ;
+SubInclude HAIKU_TOP src tests servers app lamp_moved_window ;
 SubInclude HAIKU_TOP src tests servers app idle_test ;
 SubInclude HAIKU_TOP src tests servers app install_fonts ;
 SubInclude HAIKU_TOP src tests servers app inverse_clipping ;
