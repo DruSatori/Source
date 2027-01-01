@@ -10,7 +10,7 @@
 
 Based on main a9d43d758f (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 121 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2703.
+Tested with app_server, libbe.so and libgame.so from this branch: all 132 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2703.
 
 ## In review now
 
@@ -149,3 +149,15 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 121 tests 
 - [#2701](https://github.com/RenkuOS/Source/pull/2701) app_server: don't use a closed window's engine for a remote reply (on top of 2653)
 - [#2702](https://github.com/RenkuOS/Source/pull/2702) app_server: fix overlays without a buffer, and channels released twice
 - [#2703](https://github.com/RenkuOS/Source/pull/2703) app_server: show everything that is drawn outside of Draw()
+- [#2715](https://github.com/RenkuOS/Source/pull/2715) app_server: don't crash when drawing clipped, scaled bitmaps
+- [#2716](https://github.com/RenkuOS/Source/pull/2716) app_server: update the drawing state after a window was moved
+- [#2717](https://github.com/RenkuOS/Source/pull/2717) app_server: use the blending mode in pictures and layers (after 2487)
+- [#2718](https://github.com/RenkuOS/Source/pull/2718) app_server: support layers in pictures (on top of 2433, 2447, 2497 and 2500; replace app_server and libbe.so together)
+- [#2719](https://github.com/RenkuOS/Source/pull/2719) app_server: show the last row and column of bitmaps drawn outside of Draw() (on top of 2703)
+- [#2720](https://github.com/RenkuOS/Source/pull/2720) app_server: draw the same left of and above the origin
+- [#2721](https://github.com/RenkuOS/Source/pull/2721) app_server: keep patterns in place in layers and clip pictures
+- [#2722](https://github.com/RenkuOS/Source/pull/2722) app_server: blend translucent bitmaps in B_OP_OVER in all cases
+- [#2723](https://github.com/RenkuOS/Source/pull/2723) app_server: keep round rects inside their rect
+- [#2724](https://github.com/RenkuOS/Source/pull/2724) app_server: stroke round rects with wide pens in the right place
+- [#2725](https://github.com/RenkuOS/Source/pull/2725) app_server: don't use the fill rule for strokes
+- [#2726](https://github.com/RenkuOS/Source/pull/2726) app_server: draw line arrays in pictures with solid lines
