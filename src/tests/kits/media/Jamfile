@@ -10,6 +10,10 @@ SimpleTest ExitWithTimeSourceTest :
 	ExitWithTimeSourceTest.cpp
 	: media be ;
 
+SimpleTest SharedBuffersOfDeadTeamsTest :
+	SharedBuffersOfDeadTeamsTest.cpp
+	: media be ;
+
 SimpleTest DataIOReadErrorTest :
 	DataIOReadErrorTest.cpp
 	: media be [ TargetLibsupc++ ] ;

@@ -165,6 +165,20 @@ BufferManager::CleanupTeam(team_id team)
 }
 
 
+/*!	Removes what dead teams left in the list of shared buffers.
+
+	A client holds the lock of that list while it waits for the control thread
+	to register its buffer. Therefore, the control thread must not wait for the
+	lock (\a timeout must be 0), and fLocker must not be held here.
+*/
+void
+BufferManager::CleanupSharedBufferList(bigtime_t timeout)
+{
+	if (fSharedBufferList != NULL)
+		fSharedBufferList->RemoveDeadGroups(timeout);
+}
+
+
 void
 BufferManager::Dump()
 {

@@ -38,6 +38,7 @@ public:
 								media_buffer_id bufferID);
 
 			void			CleanupTeam(team_id team);
+			void			CleanupSharedBufferList(bigtime_t timeout);
 
 			void			Dump();
 

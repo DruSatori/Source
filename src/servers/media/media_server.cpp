@@ -721,6 +721,11 @@ ServerApp::_HandleMessage(int32 code, const void* data, size_t size)
 					data);
 			server_get_shared_buffer_area_reply reply;
 
+			// Every team asks for the list before it adds buffers. We are not
+			// told about the end of teams without a BApplication, so make room
+			// here, too.
+			gBufferManager->CleanupSharedBufferList(0);
+
 			reply.area = gBufferManager->SharedBufferListArea();
 			request.SendReply(reply.area >= 0 ? B_OK : reply.area, &reply,
 				sizeof(reply));
@@ -958,6 +963,10 @@ ServerApp::MessageReceived(BMessage* msg)
 					&& gAppManager->HasTeam(id)) {
 				gAppManager->UnregisterTeam(id);
 			}
+
+			// Also for teams that have unregistered themselves, they may still
+			// have left buffers behind.
+			gBufferManager->CleanupSharedBufferList(200000);
 			break;
 		}
 

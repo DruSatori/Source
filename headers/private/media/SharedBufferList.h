@@ -23,6 +23,7 @@ public:
 			void						Put();
 			void 						DeleteGroupAndPut(
 											sem_id groupReclaimSem);
+			void						RemoveDeadGroups(bigtime_t timeout);
 
 			status_t					Lock();
 			status_t					Unlock();
@@ -63,6 +64,7 @@ private:
 	enum { kMaxBuffers = 2047 };
 
 			status_t					_Init();
+			status_t					_LockWithTimeout(bigtime_t timeout);
 			void 						_RequestBufferInOtherGroups(
 											sem_id groupReclaimSem,
 											media_buffer_id id);

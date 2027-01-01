@@ -55,6 +55,7 @@ SharedBufferList::Create(SharedBufferList** _list)
 		return status;
 	}
 
+	*_list = list;
 	return area;
 }
 
@@ -135,6 +136,61 @@ SharedBufferList::DeleteGroupAndPut(sem_id groupReclaimSem)
 	}
 
 	Put();
+}
+
+
+/*!	Removes the entries of all groups whose team is gone without having
+	deleted them, because it crashed, was killed, or called _exit().
+	The BBuffer pointers are left alone, they belong to the dead team.
+
+	To be used by the media_server only. Does nothing if the list cannot be
+	locked within \a timeout.
+*/
+void
+SharedBufferList::RemoveDeadGroups(bigtime_t timeout)
+{
+	CALLED();
+
+	if (_LockWithTimeout(timeout) != B_OK)
+		return;
+
+	// Every client can write to the list, so don't trust the count, and don't
+	// read it again.
+	int32 count = atomic_get(&fCount);
+	if (count < 0 || count > kMaxBuffers) {
+		Unlock();
+		return;
+	}
+
+	// The entries of a group usually follow each other, don't ask for each.
+	// RemoveBuffer() leaves entries without a group (-1) behind.
+	sem_id lastSem = -1;
+	bool isDead = true;
+
+	for (int32 i = 0; i < count; i++) {
+		if (fInfos[i].reclaim_sem != lastSem) {
+			lastSem = fInfos[i].reclaim_sem;
+
+			// A team is reported as gone before its semaphores are deleted,
+			// so the semaphore alone doesn't tell.
+			sem_info semInfo;
+			team_info teamInfo;
+			status_t status = get_sem_info(lastSem, &semInfo);
+			isDead = status == B_BAD_SEM_ID
+				|| (status == B_OK
+					&& get_team_info(semInfo.team, &teamInfo)
+						== B_BAD_TEAM_ID);
+		}
+
+		if (isDead) {
+			// fill the gap in the list with its last entry
+			count--;
+			fInfos[i--] = fInfos[count];
+		}
+	}
+
+	fCount = count;
+	Unlock();
 }
 
 
@@ -465,6 +521,34 @@ SharedBufferList::_Init()
 	fCount = 0;
 
 	return B_OK;
+}
+
+
+/*!	Like Lock(), but gives up after \a timeout. A team that died while it held
+	the lock never releases it.
+*/
+status_t
+SharedBufferList::_LockWithTimeout(bigtime_t timeout)
+{
+	const bigtime_t deadline = system_time() + timeout;
+
+	while (true) {
+		// Only count ourselves in fAtom once we have the lock: a waiter that
+		// gives up cannot safely take its count back.
+		if (atomic_test_and_set(&fAtom, 1, 0) == 0)
+			return B_OK;
+
+		// The semaphore is released for a waiter. If we get it first, that one
+		// is still counted in fAtom, and our Unlock() releases it again.
+		status_t status = acquire_sem_etc(fSemaphore, 1, B_RELATIVE_TIMEOUT,
+			timeout > 0 ? 1000 : 0);
+		if (status == B_OK) {
+			atomic_add(&fAtom, 1);
+			return B_OK;
+		}
+		if (status == B_BAD_SEM_ID || system_time() >= deadline)
+			return status;
+	}
 }
 
 
