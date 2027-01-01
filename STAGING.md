@@ -10,7 +10,7 @@
 
 Based on main a9d43d758f (2026-12-31).
 
-Tested with app_server, libbe.so and libgame.so from this branch: all 119 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last two fixes, 2694 and 2695, were added after these runs; with them, everything was built again and the ten remote desktop tests pass on both. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2698.
+Tested with app_server, libbe.so and libgame.so from this branch: all 121 tests of the fixes, a run with real programs, and `server_restart_test` twice (it restarts app_server while programs draw) pass on an N100 (x86_64). The same passes in an arm64 virtual machine, except for two tests that can't run there: `direct_window_cursor_test` can't see the cursor in its frame buffer, and `glyph_counts_test` refuses to run with that much free memory. Tracker and Deskbar, using this libbe.so, still answered after the restarts. The last run on a Raspberry Pi 4 (arm64) was with an earlier state of this branch, without 2685 to 2703.
 
 ## In review now
 
@@ -145,3 +145,7 @@ Tested with app_server, libbe.so and libgame.so from this branch: all 119 tests 
 - [#2696](https://github.com/RenkuOS/Source/pull/2696) libbe: close menus without a choice when app_server is gone (on top of 2449)
 - [#2697](https://github.com/RenkuOS/Source/pull/2697) libbe: reconnect applications that wait for a print panel (on top of 2652)
 - [#2698](https://github.com/RenkuOS/Source/pull/2698) libbe: restore view bitmaps after app_server was restarted (on top of 2537)
+- [#2700](https://github.com/RenkuOS/Source/pull/2700) app_server: keep the cursor while it is read
+- [#2701](https://github.com/RenkuOS/Source/pull/2701) app_server: don't use a closed window's engine for a remote reply (on top of 2653)
+- [#2702](https://github.com/RenkuOS/Source/pull/2702) app_server: fix overlays without a buffer, and channels released twice
+- [#2703](https://github.com/RenkuOS/Source/pull/2703) app_server: show everything that is drawn outside of Draw()
