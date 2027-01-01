@@ -4779,6 +4779,11 @@ ServerWindow::_UpdateCurrentDrawingRegion()
 		|| fWindow->DrawingRegionChanged(fCurrentView)) {
 		fWindow->GetEffectiveDrawingRegion(fCurrentView, fCurrentDrawingRegion);
 		fCurrentDrawingRegionValid = true;
+
+		// The view might be at another place on the screen now, for example
+		// because the desktop thread has moved the window. The transform, the
+		// pattern and the clip mask have to follow.
+		_UpdateDrawState(fCurrentView);
 	}
 }
 
