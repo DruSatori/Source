@@ -415,5 +415,6 @@ SubInclude HAIKU_TOP src tests servers app window_stack_moved ;
 SubInclude HAIKU_TOP src tests servers app window_stack_errors ;
 SubInclude HAIKU_TOP src tests servers app window_subset ;
 SubInclude HAIKU_TOP src tests servers app workspace_activated ;
+SubInclude HAIKU_TOP src tests servers app move_on_other_workspace ;
 SubInclude HAIKU_TOP src tests servers app workspace_switcher ;
 SubInclude HAIKU_TOP src tests servers app workspaces_view ;
