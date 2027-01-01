@@ -315,6 +315,7 @@ SubInclude HAIKU_TOP src tests servers app layer_offsets ;
 SubInclude HAIKU_TOP src tests servers app layer_begin_state ;
 SubInclude HAIKU_TOP src tests servers app layer_state ;
 SubInclude HAIKU_TOP src tests servers app layer_bounds ;
+SubInclude HAIKU_TOP src tests servers app layer_transparent_modes ;
 SubInclude HAIKU_TOP src tests servers app layers_test ;
 SubInclude HAIKU_TOP src tests servers app link_large_messages ;
 SubInclude HAIKU_TOP src tests servers app linear_gradient ;
