@@ -122,6 +122,7 @@ class ViewState {
 		void RestoreServerStates(BPrivate::PortLink &link);
 
 		void UpdateFrom(BPrivate::PortLink &link);
+		void RestoreViewBitmap(BPrivate::PortLink &link, BRect bounds);
 
 	public:
 		BPoint				pen_location;
@@ -187,6 +188,19 @@ class ViewState {
 
 		// maintain our own rect as seen from the app while printing
 		BRect				print_rect;
+
+		// The view bitmap, to set it again after app_server was restarted.
+		// Not affected by pop state/push state
+		struct view_bitmap_info {
+			int32			id;
+				// of the BBitmap, which may be deleted by now; 0 if none
+			BRect			source;
+			BRect			destination;
+			uint32			follow_flags;
+			uint32			options;
+			BRect			view_bounds;
+				// app_server resizes the destination along with the view
+		}					view_bitmap;
 
 		// What the client knew of the state below this one when it was
 		// pushed (with its own pushed_state below it), or NULL. PopState()
