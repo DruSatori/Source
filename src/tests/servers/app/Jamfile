@@ -327,6 +327,7 @@ SubInclude HAIKU_TOP src tests servers app look_and_feel ;
 SubInclude HAIKU_TOP src tests servers app malformed_requests ;
 SubInclude HAIKU_TOP src tests servers app low_ui_color ;
 SubInclude HAIKU_TOP src tests servers app masked_text ;
+SubInclude HAIKU_TOP src tests servers app masked_dots ;
 SubInclude HAIKU_TOP src tests servers app menu_crash ;
 SubInclude HAIKU_TOP src tests servers app misplaced_gradients ;
 SubInclude HAIKU_TOP src tests servers app minimize_lamp ;
