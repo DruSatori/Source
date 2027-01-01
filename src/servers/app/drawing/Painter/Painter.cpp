@@ -218,6 +218,7 @@ Painter::Painter()
 	fLineCapMode(B_BUTT_CAP),
 	fLineJoinMode(B_MITER_JOIN),
 	fMiterLimit(B_DEFAULT_MITER_LIMIT),
+	fFillRule(agg::fill_non_zero),
 
 	fPatternHandler(),
 	fTextRenderer(fBaseRenderer, fSubpixRenderer, fRenderer, fRendererBin,
@@ -471,11 +472,9 @@ Painter::SetStrokeMode(cap_mode lineCap, join_mode joinMode, float miterLimit)
 void
 Painter::SetFillRule(int32 fillRule)
 {
-	agg::filling_rule_e aggFillRule = fillRule == B_EVEN_ODD
+	// _FillPath() passes it on to the rasterizers
+	fFillRule = fillRule == B_EVEN_ODD
 		? agg::fill_even_odd : agg::fill_non_zero;
-
-	fRasterizer.filling_rule(aggFillRule);
-	fSubpixRasterizer.filling_rule(aggFillRule);
 }
 
 
@@ -2166,6 +2165,9 @@ template<class VertexSource>
 BRect
 Painter::_StrokePath(VertexSource& path, cap_mode capMode) const
 {
+	// the outline of a stroke may overlap itself
+	fInternal.SetFillingRule(agg::fill_non_zero);
+
 	agg::conv_stroke<VertexSource> stroke(path);
 	stroke.width(fPenSize);
 
@@ -2196,6 +2198,9 @@ template<class VertexSource>
 BRect
 Painter::_StrokePath(VertexSource& path, cap_mode capMode, const BGradient& gradient)
 {
+	// the outline of a stroke may overlap itself
+	fInternal.SetFillingRule(agg::fill_non_zero);
+
 	agg::conv_stroke<VertexSource> stroke(path);
 	stroke.width(fPenSize);
 
@@ -2219,6 +2224,8 @@ template<class VertexSource>
 BRect
 Painter::_FillPath(VertexSource& path) const
 {
+	fInternal.SetFillingRule(fFillRule);
+
 	if (fIdentityTransform)
 		return _RasterizePath(path);
 
@@ -2258,6 +2265,8 @@ template<class VertexSource>
 BRect
 Painter::_FillPath(VertexSource& path, const BGradient& gradient)
 {
+	fInternal.SetFillingRule(fFillRule);
+
 	if (fIdentityTransform)
 		return _RasterizePath(path, gradient);
 

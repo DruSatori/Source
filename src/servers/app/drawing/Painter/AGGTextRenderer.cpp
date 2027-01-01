@@ -213,6 +213,8 @@ public:
 	{
 		fRenderer.fRasterizer.reset();
 		fRenderer.fSubpixRasterizer.reset();
+		// this one is shared with the Painter
+		fRenderer.fSubpixRasterizer.filling_rule(agg::fill_non_zero);
 	}
 
 	void Finish(double x, double y)
