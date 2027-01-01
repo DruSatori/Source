@@ -868,9 +868,10 @@ DrawingEngine::DrawRoundRect(BRect r, float xrad, float yrad, bool filled)
 	ASSERT_PARALLEL_LOCKED();
 
 	make_rect_valid(r);
+	BRect clipped(r);
 	if (!filled)
-		extend_by_stroke_width(r, fPainter->PenSize());
-	BRect clipped = fPainter->TransformAndClipRect(r, !filled);
+		extend_by_stroke_width(clipped, fPainter->PenSize());
+	clipped = fPainter->TransformAndClipRect(clipped, !filled);
 
 	clipped.left = floorf(clipped.left);
 	clipped.top = floorf(clipped.top);
@@ -895,9 +896,10 @@ DrawingEngine::DrawRoundRect(BRect r, float xrad, float yrad,
 	ASSERT_PARALLEL_LOCKED();
 
 	make_rect_valid(r);
+	BRect clipped(r);
 	if (!filled)
-		extend_by_stroke_width(r, fPainter->PenSize());
-	BRect clipped = fPainter->TransformAndClipRect(r, !filled);
+		extend_by_stroke_width(clipped, fPainter->PenSize());
+	clipped = fPainter->TransformAndClipRect(clipped, !filled);
 
 	clipped.left = floorf(clipped.left);
 	clipped.top = floorf(clipped.top);
